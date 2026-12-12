@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 
 import '../cooler_controller.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/labels.dart';
 import '../protocol.dart';
 import 'common.dart';
 import 'pixel_canvas_editor.dart';
@@ -39,12 +41,14 @@ class _LightingCardState extends State<LightingCard> {
     }
   }
 
+  AppLocalizations get tr => AppLocalizations.of(context);
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final mode = c.lightMode;
     return SectionCard(
-      title: 'Iluminación',
+      title: tr.tabLighting,
       icon: Icons.light_mode_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(
@@ -70,8 +74,8 @@ class _LightingCardState extends State<LightingCard> {
           LightMode.standard => _standard(t),
           LightMode.temperature => _temperature(t),
           LightMode.macro => PixelCanvasEditor(controller: c),
-          LightMode.off => _note(t, 'Las luces están apagadas.'),
-          null => _note(t, 'Leyendo el modo de luz…'),
+          LightMode.off => _note(t, tr.lightsOff),
+          null => _note(t, tr.readingLightMode),
         },
       ]),
     );
@@ -95,7 +99,7 @@ class _LightingCardState extends State<LightingCard> {
     final effect = effectFor(l.effect);
     final speeds = effect.speedsFor(l.effect);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _label(t, 'Efecto'),
+      _label(t, tr.effect),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final e in effects)
           ChoiceChip(
@@ -109,7 +113,7 @@ class _LightingCardState extends State<LightingCard> {
       ]),
       if (effect.hasPalettes) ...[
         const SizedBox(height: 20),
-        _label(t, 'Paleta'),
+        _label(t, tr.palette),
         Row(children: [
           for (final (i, id) in effect.ids.indexed)
             Expanded(
@@ -126,7 +130,7 @@ class _LightingCardState extends State<LightingCard> {
       ],
       if (effect.colorModes.length > 1) ...[
         const SizedBox(height: 20),
-        _label(t, 'Color'),
+        _label(t, tr.color),
         SizedBox(
           width: double.infinity,
           child: SegmentedButton<ColorMode>(
@@ -154,7 +158,7 @@ class _LightingCardState extends State<LightingCard> {
         ),
       ],
       const SizedBox(height: 20),
-      _label(t, 'Brillo',
+      _label(t, tr.brightness,
           Text('${l.brightness}%', style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.primary))),
       Slider(
         value: l.brightness.clamp(20, 100).toDouble(),
@@ -167,15 +171,15 @@ class _LightingCardState extends State<LightingCard> {
       ),
       if (speeds.isNotEmpty) ...[
         const SizedBox(height: 12),
-        _label(t, 'Velocidad'),
+        _label(t, tr.speed),
         SizedBox(
           width: double.infinity,
           child: SegmentedButton<int>(
             showSelectedIcon: false,
             segments: [
-              ButtonSegment(value: speeds[0], label: const Text('Lenta')),
-              ButtonSegment(value: speeds[1], label: const Text('Media')),
-              ButtonSegment(value: speeds[2], label: const Text('Rápida')),
+              ButtonSegment(value: speeds[0], label: Text(tr.speedSlow)),
+              ButtonSegment(value: speeds[1], label: Text(tr.speedMedium)),
+              ButtonSegment(value: speeds[2], label: Text(tr.speedFast)),
             ],
             selected: {_nearest(speeds, l.speed)},
             onSelectionChanged: (s) => _sendStd(l.copyWith(speed: s.first)),
@@ -188,7 +192,7 @@ class _LightingCardState extends State<LightingCard> {
         child: TextButton.icon(
           onPressed: () => _sendStd(StandardLight.defaults),
           icon: const Icon(Icons.restart_alt_rounded),
-          label: const Text('Restaurar valores de fábrica'),
+          label: Text(tr.restoreDefaults),
         ),
       ),
     ]);
@@ -209,11 +213,11 @@ class _LightingCardState extends State<LightingCard> {
   // -------------------------------------------------------------- temperatura
 
   Widget _temperature(ThemeData t) {
-    const names = ['Frío', 'Templado', 'Caliente'];
+    final names = [tr.tempCold, tr.tempWarm, tr.tempHot];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _note(t, 'El color cambia según la temperatura del lado frío.'),
+      _note(t, tr.tempLightHelp),
       const SizedBox(height: 18),
-      _label(t, 'Colores'),
+      _label(t, tr.colors),
       _ColorEditor(
         colors: tl.colors,
         names: names,
@@ -225,8 +229,8 @@ class _LightingCardState extends State<LightingCard> {
       const SizedBox(height: 22),
       _label(
         t,
-        'Rangos de temperatura',
-        Text('< ${tl.low}°  ·  ${tl.low}° a ${tl.high}°  ·  > ${tl.high}°',
+        tr.tempRanges,
+        Text(tr.tempRangesValue(tl.low, tl.high),
             style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline)),
       ),
       SliderTheme(
@@ -259,7 +263,7 @@ class _LightingCardState extends State<LightingCard> {
         child: TextButton.icon(
           onPressed: () => c.setTemperatureLight(TemperatureLight.defaults),
           icon: const Icon(Icons.restart_alt_rounded),
-          label: const Text('Restaurar valores de fábrica'),
+          label: Text(tr.restoreDefaults),
         ),
       ),
     ]);

@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 
 import '../cooler_controller.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/labels.dart';
 import '../protocol.dart';
 import 'common.dart';
 
@@ -23,8 +25,9 @@ class WorkModeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final t = Theme.of(context);
+    final l = AppLocalizations.of(context);
     return SectionCard(
-      title: 'Modo de enfriamiento',
+      title: l.coolingModeTitle,
       subtitle: c.workMode?.description,
       icon: Icons.ac_unit_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -56,7 +59,7 @@ class WorkModeCard extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 20),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
-                      Text('Nivel de potencia', style: t.textTheme.bodyLarge),
+                      Text(l.powerLevel, style: t.textTheme.bodyLarge),
                       const Spacer(),
                       Text('${c.customLevel + 1} / 5',
                           style: t.textTheme.titleMedium?.copyWith(color: t.colorScheme.primary)),
@@ -70,7 +73,7 @@ class WorkModeCard extends StatelessWidget {
                       onChanged: (v) => c.preview(() => c.customLevel = v.round()),
                       onChangeEnd: (v) => c.setWorkMode(WorkMode.custom, v.round()),
                     ),
-                    Text('Los niveles altos enfrían más y hacen más ruido.',
+                    Text(l.powerLevelHelp,
                         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline)),
                   ]),
                 )

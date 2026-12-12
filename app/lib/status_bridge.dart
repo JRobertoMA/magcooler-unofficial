@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'cooler_controller.dart';
+import 'l10n/l10n.dart';
+import 'l10n/labels.dart';
 import 'protocol.dart';
 import 'tablet_thermal.dart';
 
@@ -45,6 +47,13 @@ class StatusBridge with WidgetsBindingObserver {
     _updateThermal();
     // Sin permiso se abre Ajustes; al volver se reintenta (ver didChangeAppLifecycleState).
     _overlayPending = on && !v;
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) {
+    // Idioma cambiado (sistema o idioma por app): reenvía los textos a la notificación, burbuja y widget.
+    _last = null;
+    _push();
   }
 
   @override
@@ -103,7 +112,7 @@ class StatusBridge with WidgetsBindingObserver {
       'work': work == null
           ? null
           : work == WorkMode.custom
-              ? 'Custom ${c.customLevel + 1}'
+              ? l10n.workCustomLevel(c.customLevel + 1)
               : work.label,
       'workWire': work?.wire,
       'light': lm?.label,

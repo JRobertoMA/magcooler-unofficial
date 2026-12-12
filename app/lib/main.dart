@@ -5,6 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'l10n/app_localizations.dart';
+import 'l10n/l10n.dart';
 import 'cooler_controller.dart';
 import 'status_bridge.dart';
 import 'tablet_thermal.dart';
@@ -51,6 +53,9 @@ class _MagCoolerAppState extends State<MagCoolerApp> {
     );
     return MaterialApp(
       title: 'MagCooler',
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (locales, _) => resolveLocale(locales),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: scheme,

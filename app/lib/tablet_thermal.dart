@@ -11,15 +11,12 @@ import 'cooler_controller.dart';
 
 /// Sensores de la tablet que se pueden mostrar.
 enum TabletSensor {
-  back('Trasera'),
-  battery('Batería'),
-  cpu('CPU'),
-  gpu('GPU'),
-  skin('Frontal'),
-  screen('Pantalla');
-
-  const TabletSensor(this.label);
-  final String label;
+  back,
+  battery,
+  cpu,
+  gpu,
+  skin,
+  screen,
 }
 
 class ThermalSample {
@@ -77,7 +74,8 @@ class TabletThermalMonitor extends ChangeNotifier {
   Timer? _timer;
 
   /// Nombre del dispositivo tal como lo ve el usuario en Ajustes.
-  String deviceName = 'Este dispositivo';
+  /// `null` hasta que responde la parte nativa (la interfaz muestra «Este dispositivo»).
+  String? deviceName;
 
   /// Muestreo activo. Se pausa cuando nadie ve los datos (app en segundo plano y sin burbuja);
   /// la sesión no se borra y el hueco se ve en el gráfico.
@@ -170,4 +168,3 @@ class TabletThermalMonitor extends ChangeNotifier {
   }
 }
 
-const thermalStatusLabels = ['Normal', 'Leve', 'Moderado', 'Severo', 'Crítico', 'Emergencia', 'Apagado'];

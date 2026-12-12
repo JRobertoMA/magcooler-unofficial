@@ -29,10 +29,10 @@ class CoolerWidget : AppWidgetProvider() {
             val data = service?.data ?: emptyMap()
             val connected = service != null && data["link"] == "connected"
             val views = RemoteViews(ctx.packageName, R.layout.widget_cooler)
-            views.setTextViewText(R.id.w_title, service?.headline() ?: "Desconectado")
+            views.setTextViewText(R.id.w_title, service?.headline() ?: ctx.getString(R.string.status_disconnected))
             views.setTextViewText(
                 R.id.w_detail,
-                if (service == null) "Toca para abrir MagCooler" else service.detail(),
+                if (service == null) ctx.getString(R.string.tap_to_open) else service.detail(),
             )
             val open = CoolerService.openAppIntent(ctx)
             views.setOnClickPendingIntent(R.id.w_root, open)

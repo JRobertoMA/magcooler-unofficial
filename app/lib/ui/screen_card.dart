@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+import '../l10n/labels.dart';
 import '../cooler_controller.dart';
 import '../protocol.dart';
 import 'common.dart';
@@ -17,6 +19,7 @@ class ScreenCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final t = Theme.of(context);
+    final l = AppLocalizations.of(context);
     final on = c.screenOn;
     final params = c.screenParams ?? const <ScreenParam>[];
     final muted = t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline);
@@ -34,12 +37,12 @@ class ScreenCard extends StatelessWidget {
         );
 
     return SectionCard(
-      title: 'Pantalla',
+      title: l.tabScreen,
       icon: Icons.circle_outlined,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SettingRow(
-          label: 'Pantalla encendida',
-          subtitle: on == null ? 'Leyendo…' : null,
+          label: l.screenOn,
+          subtitle: on == null ? l.reading : null,
           control: Switch(
             value: on ?? false,
             onChanged: on == null ? null : (v) => c.setScreen(on: v),
@@ -47,17 +50,17 @@ class ScreenCard extends StatelessWidget {
         ),
         const Divider(height: 24),
         SettingRow(
-          label: 'Salvapantallas',
-          subtitle: 'Muestra en pantalla los datos activados (temperatura, ventilador, potencia)',
+          label: l.screenSaver,
+          subtitle: l.screenSaverHelp,
           control: Switch(
             value: c.screenSaver ?? false,
             onChanged: c.screenSaver == null || on != true ? null : (v) => c.setScreen(saver: v),
           ),
         ),
         const Divider(height: 24),
-        Text('Datos en pantalla', style: t.textTheme.labelLarge),
+        Text(l.screenData, style: t.textTheme.labelLarge),
         const SizedBox(height: 4),
-        Text('Se muestran en el orden en que los actives', style: muted),
+        Text(l.screenDataHelp, style: muted),
         const SizedBox(height: 10),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final p in ScreenParam.values)
@@ -72,19 +75,19 @@ class ScreenCard extends StatelessWidget {
             ),
         ]),
         const Divider(height: 28),
-        Text('Fondo', style: t.textTheme.labelLarge),
+        Text(l.background, style: t.textTheme.labelLarge),
         const SizedBox(height: 10),
-        Text('Animaciones', style: muted),
+        Text(l.animations, style: muted),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final (i, id) in Wallpaper.animations.indexed) wallpaperChip(id, '${i + 1}'),
         ]),
         const SizedBox(height: 12),
-        Text('Imágenes', style: muted),
+        Text(l.images, style: muted),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final (i, id) in Wallpaper.images.indexed) wallpaperChip(id, '${i + 1}'),
-          wallpaperChip(Wallpaper.custom, 'Personalizada'),
+          wallpaperChip(Wallpaper.custom, l.customImage),
         ]),
       ]),
     );

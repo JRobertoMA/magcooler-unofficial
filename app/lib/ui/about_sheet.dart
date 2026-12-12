@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_info.dart';
+import '../l10n/app_localizations.dart';
 
 const _ch = MethodChannel('magcooler/status');
 
@@ -16,6 +17,7 @@ Future<void> showAbout(BuildContext context) async {
   final version = await _ch.invokeMethod<String>('appVersion').catchError((_) => null) ?? '';
   if (!context.mounted) return;
   final t = Theme.of(context);
+  final l = AppLocalizations.of(context);
   await showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -24,29 +26,28 @@ Future<void> showAbout(BuildContext context) async {
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('App no oficial para controlar el Black Shark MagCooler 6Pro. '
-              'Black Shark y MagCooler son marcas de sus dueños; se citan solo para indicar compatibilidad.'),
+          Text(l.aboutDisclaimer),
           const SizedBox(height: 12),
-          Text('Código abierto bajo la ${AppInfo.license}.', style: t.textTheme.bodySmall),
+          Text(l.aboutLicense(AppInfo.license), style: t.textTheme.bodySmall),
           const SizedBox(height: 16),
-          const Text('La app es y seguirá siendo gratuita. Si te resulta útil, puedes apoyar su desarrollo con un donativo.'),
+          Text(l.aboutDonate),
         ]),
       ),
       actionsOverflowButtonSpacing: 8,
       actions: [
         TextButton(
           onPressed: () => showLicensePage(context: ctx, applicationName: 'MagCooler', applicationVersion: version),
-          child: const Text('Licencias de terceros'),
+          child: Text(l.thirdPartyLicenses),
         ),
         TextButton.icon(
           onPressed: () => _open(AppInfo.repoUrl),
           icon: const Icon(Icons.code_rounded),
-          label: const Text('Código fuente'),
+          label: Text(l.sourceCode),
         ),
         FilledButton.icon(
           onPressed: () => _open(AppInfo.donateUrl),
           icon: const Icon(Icons.favorite_rounded),
-          label: const Text('Donar con PayPal'),
+          label: Text(l.donatePaypal),
         ),
       ],
     ),

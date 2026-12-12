@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<resources>
+    <string name="channel_status">Estado del cooler</string>
+    <string name="status_reconnecting">Reconectando…</string>
+    <string name="status_disconnected">Desconectado</string>
+    <string name="detail_no_fast_charge">⚠ Sin carga rápida: solo Silencioso · %1$s · %2$s</string>
+    <string name="detail_line">%1$s · %2$s%3$s · caliente %4$s · luz %5$s</string>
+    <string name="action_next_mode">Siguiente modo</string>
+    <string name="action_lights">Luces</string>
+    <string name="action_close">Cerrar</string>
+    <string name="bubble_no_fast_charge">⚠ Sin carga rápida</string>
+    <string name="bubble_device_line">Trasera %1$s · CPU %2$s · Bat %3$s</string>
+    <string name="tap_to_connect">Toca para conectar</string>
+    <string name="tap_to_open">Toca para abrir MagCooler</string>
+    <string name="widget_silent">Silencio</string>
+    <string name="widget_description">Estado del MagCooler y botones de modo</string>
+</resources>

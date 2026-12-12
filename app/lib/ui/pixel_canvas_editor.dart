@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../cooler_controller.dart';
 import '../pixel_profiles.dart';
 import '../protocol.dart';
@@ -21,6 +22,8 @@ class PixelCanvasEditor extends StatefulWidget {
 }
 
 class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
+  AppLocalizations get tr => AppLocalizations.of(context);
+
   late List<PixelFrame> _frames;
   int _current = 0;
   Color _paint = const Color(0xFFFF0000);
@@ -60,16 +63,16 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Guardar perfil'),
+        title: Text(tr.saveProfile),
         content: TextField(
           controller: ctrl,
           autofocus: true,
-          decoration: const InputDecoration(labelText: 'Nombre'),
+          decoration: InputDecoration(labelText: tr.name),
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: const Text('Guardar')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(tr.save)),
         ],
       ),
     );
@@ -77,7 +80,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
     if (n.isEmpty || !mounted) return;
     if (_profiles.any((p) => p.builtIn && p.name == n)) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Ese nombre es del perfil de fábrica')));
+          .showSnackBar(SnackBar(content: Text(tr.profileNameReserved)));
       return;
     }
     final next = [
@@ -91,7 +94,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
       _profiles = next;
       _profileName = n;
     });
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Perfil «$n» guardado')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.profileSaved(n))));
   }
 
   Future<void> _delete(PixelProfile p) async {
@@ -107,7 +110,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
   Widget _profileBar(ThemeData t) => Row(children: [
         Expanded(
           child: Text(
-            _profileName == null ? 'Sin guardar' : 'Perfil: $_profileName',
+            _profileName == null ? tr.unsaved : tr.profileNamed(_profileName!),
             style: t.textTheme.titleSmall,
             overflow: TextOverflow.ellipsis,
           ),
@@ -116,7 +119,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
           builder: (context, menu, _) => OutlinedButton.icon(
             onPressed: () => menu.isOpen ? menu.close() : menu.open(),
             icon: const Icon(Icons.folder_open_rounded),
-            label: const Text('Perfiles'),
+            label: Text(tr.profiles),
           ),
           menuChildren: [
             for (final p in _profiles)
@@ -126,17 +129,17 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
                 trailingIcon: p.builtIn
                     ? null
                     : IconButton(
-                        tooltip: 'Eliminar perfil',
+                        tooltip: tr.deleteProfile,
                         icon: const Icon(Icons.delete_outline_rounded),
                         onPressed: () => _delete(p),
                       ),
-                child: Text('${p.name}  ·  ${p.frames.length} fot.'),
+                child: Text('${p.name}  ·  ${tr.framesShort(p.frames.length)}'),
               ),
           ],
         ),
         const SizedBox(width: 8),
         IconButton.filledTonal(
-          tooltip: 'Guardar como perfil',
+          tooltip: tr.saveAsProfile,
           onPressed: _saveAs,
           icon: const Icon(Icons.save_rounded),
         ),
@@ -161,8 +164,8 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
     setState(() => _sending = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(ok
-          ? 'Animación enviada (${_frames.length} fotograma${_frames.length == 1 ? '' : 's'})'
-          : 'El cooler no aceptó la animación'),
+          ? tr.animationSent(_frames.length)
+          : tr.animationRejected),
     ));
   }
 
@@ -171,8 +174,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
     final t = Theme.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(
-        'Toca un LED para pintarlo con el color elegido; tócalo otra vez para apagarlo. '
-        'Al abrir se muestra el primer fotograma guardado en el cooler.',
+        tr.pixelHelp,
         style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline),
       ),
       const SizedBox(height: 12),
@@ -189,10 +191,10 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
       ),
       const SizedBox(height: 12),
       Row(children: [
-        Text('Fotogramas', style: t.textTheme.labelLarge),
+        Text(tr.frames, style: t.textTheme.labelLarge),
         const Spacer(),
         IconButton(
-          tooltip: 'Añadir fotograma vacío al final',
+          tooltip: tr.addEmptyFrame,
           icon: const Icon(Icons.add_rounded),
           onPressed: _frames.length >= PixelFrame.maxFrames
               ? null
@@ -202,7 +204,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
                   }),
         ),
         IconButton(
-          tooltip: 'Copiar este fotograma al final',
+          tooltip: tr.duplicateFrame,
           icon: const Icon(Icons.copy_rounded),
           onPressed: _frames.length >= PixelFrame.maxFrames
               ? null
@@ -212,7 +214,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
                   }),
         ),
         IconButton(
-          tooltip: 'Eliminar fotograma',
+          tooltip: tr.deleteFrame,
           icon: const Icon(Icons.remove_rounded),
           onPressed: _frames.length <= 1
               ? null
@@ -231,7 +233,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
           ),
       ]),
       const SizedBox(height: 16),
-      Text('Color', style: t.textTheme.labelLarge),
+      Text(tr.color, style: t.textTheme.labelLarge),
       const SizedBox(height: 10),
       Wrap(spacing: 10, runSpacing: 10, children: [
         for (final q in _quick)
@@ -246,16 +248,16 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
         TextButton.icon(
           onPressed: () => setState(() => _frame.leds.fillRange(0, PixelFrame.ledCount, _paint)),
           icon: const Icon(Icons.format_color_fill_rounded),
-          label: const Text('Pintar todos'),
+          label: Text(tr.paintAll),
         ),
         TextButton.icon(
           onPressed: () => setState(() => _frame.leds.fillRange(0, PixelFrame.ledCount, PixelFrame.off)),
           icon: const Icon(Icons.layers_clear_rounded),
-          label: const Text('Apagar todos'),
+          label: Text(tr.clearAll),
         ),
       ]),
       const SizedBox(height: 8),
-      Text('Brillo del fotograma ${_current + 1}', style: t.textTheme.labelLarge),
+      Text(tr.frameBrightness(_current + 1), style: t.textTheme.labelLarge),
       const SizedBox(height: 8),
       SizedBox(
         width: double.infinity,
@@ -276,7 +278,7 @@ class _PixelCanvasEditorState extends State<PixelCanvasEditor> {
           icon: _sending
               ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
               : const Icon(Icons.send_rounded),
-          label: Text(_sending ? 'Enviando…' : 'Aplicar al cooler'),
+          label: Text(_sending ? tr.sending : tr.applyToCooler),
         ),
       ),
     ]);

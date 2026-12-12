@@ -6,6 +6,7 @@ import 'about_sheet.dart';
 import 'connect_panel.dart';
 
 import '../cooler_controller.dart';
+import '../l10n/app_localizations.dart';
 import '../status_bridge.dart';
 import '../tablet_thermal.dart';
 import 'device_card.dart';
@@ -24,6 +25,7 @@ class Dashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
@@ -48,14 +50,14 @@ class Dashboard extends StatelessWidget {
             actions: [
               if (c.isConnected)
                 IconButton(
-                  tooltip: 'Releer estado',
+                  tooltip: l.tooltipRefresh,
                   icon: const Icon(Icons.refresh_rounded),
                   onPressed: c.refreshAll,
                 ),
               ValueListenableBuilder(
                 valueListenable: bridge.overlay,
                 builder: (_, on, _) => IconButton(
-                  tooltip: on ? 'Ocultar burbuja flotante' : 'Mostrar burbuja flotante',
+                  tooltip: on ? l.tooltipHideBubble : l.tooltipShowBubble,
                   isSelected: on,
                   icon: const Icon(Icons.bubble_chart_outlined),
                   selectedIcon: const Icon(Icons.bubble_chart_rounded),
@@ -64,19 +66,19 @@ class Dashboard extends StatelessWidget {
               ),
               Builder(
                 builder: (ctx) => IconButton(
-                  tooltip: 'Registro BLE',
+                  tooltip: l.bleLog,
                   icon: const Icon(Icons.terminal_rounded),
                   onPressed: () => Scaffold.of(ctx).openEndDrawer(),
                 ),
               ),
               IconButton(
-                tooltip: 'Acerca de',
+                tooltip: l.about,
                 icon: const Icon(Icons.info_outline_rounded),
                 onPressed: () => showAbout(context),
               ),
               if (c.isConnected)
                 IconButton(
-                  tooltip: 'Desconectar',
+                  tooltip: l.disconnect,
                   icon: const Icon(Icons.link_off_rounded),
                   onPressed: c.disconnect,
                 ),
@@ -91,7 +93,7 @@ class Dashboard extends StatelessWidget {
                 MaterialBanner(
                   leading: const Icon(Icons.error_outline_rounded),
                   content: Text(c.lastError!),
-                  actions: [TextButton(onPressed: c.clearError, child: const Text('Cerrar'))],
+                  actions: [TextButton(onPressed: c.clearError, child: Text(l.close))],
                 ),
               Expanded(child: c.isConnected ? _Grid(controller: c, thermal: thermal) : ConnectPanel(controller: c)),
             ]),
@@ -110,6 +112,7 @@ class _Grid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    final l = AppLocalizations.of(context);
     const gap = SizedBox(width: 20, height: 20);
     return LayoutBuilder(builder: (context, box) {
       final status = StatusCard(controller: c, monitor: thermal);
@@ -137,10 +140,10 @@ class _Grid extends StatelessWidget {
             Expanded(
               flex: 5,
               child: _ControlTabs(tabs: [
-                (Icons.ac_unit_rounded, 'Enfriamiento', work),
-                (Icons.light_mode_rounded, 'Iluminación', light),
-                (Icons.circle_outlined, 'Pantalla', screen),
-                (Icons.settings_rounded, 'Opciones', extras),
+                (Icons.ac_unit_rounded, l.tabCooling, work),
+                (Icons.light_mode_rounded, l.tabLighting, light),
+                (Icons.circle_outlined, l.tabScreen, screen),
+                (Icons.settings_rounded, l.tabOptions, extras),
               ]),
             ),
           ]),
@@ -178,12 +181,13 @@ class _LinkChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final (color, text) = switch (controller.link) {
-      LinkState.connected => (const Color(0xFF2EE6A0), 'Conectado'),
-      LinkState.connecting => (Colors.amber, 'Conectando'),
-      LinkState.searching => (Colors.amber, 'Buscando'),
-      LinkState.error => (Colors.redAccent, 'Error'),
-      LinkState.idle => (Colors.grey, 'Desconectado'),
+      LinkState.connected => (const Color(0xFF2EE6A0), l.connConnected),
+      LinkState.connecting => (Colors.amber, l.chipConnecting),
+      LinkState.searching => (Colors.amber, l.chipSearching),
+      LinkState.error => (Colors.redAccent, l.chipError),
+      LinkState.idle => (Colors.grey, l.connDisconnected),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -206,14 +210,15 @@ class _LogDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final lines = controller.log.reversed.toList();
     return Drawer(
       width: 520,
       child: SafeArea(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: Text('Registro BLE', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(l.bleLog, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
           ),
           Expanded(
             child: ListView.builder(

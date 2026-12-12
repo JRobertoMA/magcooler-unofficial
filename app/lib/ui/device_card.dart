@@ -4,6 +4,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+import '../l10n/labels.dart';
 import '../tablet_thermal.dart';
 import 'common.dart';
 
@@ -37,8 +39,9 @@ class _DeviceCardState extends State<DeviceCard> {
 
   static String _t(double v) => '${v.toStringAsFixed(1)} °C';
 
-  Widget _sensorMenu(List<TabletSensor> avail, ThermalSample? last, ThemeData t) => PopupMenuButton<TabletSensor>(
-    tooltip: 'Elegir sensor',
+  Widget _sensorMenu(List<TabletSensor> avail, ThermalSample? last, ThemeData t, AppLocalizations l) =>
+      PopupMenuButton<TabletSensor>(
+    tooltip: l.chooseSensor,
     initialValue: _sensor,
     onSelected: (s) => setState(() => _sensor = s),
     itemBuilder: (_) => [
@@ -62,14 +65,11 @@ class _DeviceCardState extends State<DeviceCard> {
     ),
   );
 
-  static String _thermal(ThermalSample s) {
-    final label = thermalStatusLabels[s.status.clamp(0, 6)];
+  static String _thermal(AppLocalizations l, ThermalSample s) {
+    final label = thermalStatusLabel(l, s.status);
     return s.headroom == null ? label : '$label · ${(s.headroom! * 100).round()}%';
   }
 
-  static const _thermalHelp =
-      'El porcentaje indica lo cerca que está el dispositivo de su límite térmico '
-      '(100% = Android empieza a limitar el rendimiento).';
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +78,7 @@ class _DeviceCardState extends State<DeviceCard> {
       builder: (context, _) {
         final m = widget.monitor;
         final t = Theme.of(context);
+        final l = AppLocalizations.of(context);
         final avail = TabletSensor.values.where(m.available.contains).toList();
         if (avail.isNotEmpty && !avail.contains(_sensor)) _sensor = avail.first;
         final st = m.stats(_sensor);
@@ -87,29 +88,29 @@ class _DeviceCardState extends State<DeviceCard> {
 
         final reset = widget.compact
             ? IconButton(
-                tooltip: 'Nueva sesión',
+                tooltip: l.newSession,
                 onPressed: m.resetSession,
                 icon: const Icon(Icons.restart_alt_rounded),
               )
             : TextButton.icon(
                 onPressed: m.resetSession,
                 icon: const Icon(Icons.restart_alt_rounded, size: 18),
-                label: const Text('Nueva sesión'),
+                label: Text(l.newSession),
               );
         return SectionCard(
-          title: m.deviceName,
+          title: m.deviceName ?? l.thisDevice,
           subtitle: widget.compact
-              ? 'Sesión de ${_dur(session)}${last == null ? '' : ' · Estado térmico: ${_thermal(last)}'}'
-              : 'Sesión de ${_dur(session)} · ${m.readableZones} sensores legibles',
+              ? '${l.sessionOf(_dur(session))}${last == null ? '' : ' · ${l.thermalStatusValue(_thermal(l, last))}'}'
+              : '${l.sessionOf(_dur(session))} · ${l.readableSensors(m.readableZones)}',
           icon: Icons.devices_rounded,
           trailing: widget.compact && avail.isNotEmpty
-              ? Row(mainAxisSize: MainAxisSize.min, children: [_sensorMenu(avail, last, t), reset])
+              ? Row(mainAxisSize: MainAxisSize.min, children: [_sensorMenu(avail, last, t, l), reset])
               : reset,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (avail.isEmpty)
-                Text('Leyendo sensores…', style: muted)
+                Text(l.readingSensors, style: muted)
               else if (widget.compact)
                 const SizedBox.shrink()
               else
@@ -131,9 +132,9 @@ class _DeviceCardState extends State<DeviceCard> {
                   spacing: 12,
                   runSpacing: 12,
                   children: [
-                    _Stat('Al empezar', _t(st.start)),
+                    _Stat(l.statStart, _t(st.start)),
                     _Stat(
-                      'Cambio',
+                      l.statChange,
                       '${st.delta > 0 ? '+' : ''}${st.delta.toStringAsFixed(1)} °C',
                       color: st.delta <= -0.5
                           ? _coolerColor
@@ -141,13 +142,13 @@ class _DeviceCardState extends State<DeviceCard> {
                           ? _sensorColor
                           : null,
                     ),
-                    _Stat('Mínimo', _t(st.min)),
-                    _Stat('Máximo', _t(st.max)),
-                    _Stat('Estable (±1 °C)', _dur(st.stableFor)),
-                    if (last != null && !widget.compact) _Stat('Estado térmico', _thermal(last)),
+                    _Stat(l.statMin, _t(st.min)),
+                    _Stat(l.statMax, _t(st.max)),
+                    _Stat(l.statStable, _dur(st.stableFor)),
+                    if (last != null && !widget.compact) _Stat(l.thermalStatus, _thermal(l, last)),
                   ],
                 ),
-                if (!widget.compact) ...[const SizedBox(height: 6), Text(_thermalHelp, style: muted)],
+                if (!widget.compact) ...[const SizedBox(height: 6), Text(l.thermalHelp, style: muted)],
               ],
             ],
           ),

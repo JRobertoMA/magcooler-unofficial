@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../cooler_controller.dart';
 
 class ConnectPanel extends StatelessWidget {
@@ -13,6 +14,7 @@ class ConnectPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
+    final l = AppLocalizations.of(context);
     final c = controller;
     final waiting = c.waitingRetry;
     final busy = !waiting && (c.link == LinkState.searching || c.link == LinkState.connecting);
@@ -31,12 +33,11 @@ class ConnectPanel extends StatelessWidget {
                     : Icon(Icons.bluetooth_searching_rounded, size: 56, color: t.colorScheme.primary),
               ),
               const SizedBox(height: 24),
-              Text(controller.statusText ?? 'Sin conectar',
+              Text(controller.statusText ?? l.notConnected,
                   textAlign: TextAlign.center, style: t.textTheme.titleMedium),
               const SizedBox(height: 8),
               Text(
-                'Conecta el cooler a una alimentación con carga rápida (USB-PD); sin ella solo funciona '
-                'Silencioso. Cierra Shark Arsenal si está abierta: el cooler solo acepta una conexión.',
+                l.connectHelp,
                 textAlign: TextAlign.center,
                 style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.outline),
               ),
@@ -45,14 +46,14 @@ class ConnectPanel extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: busy ? null : c.connect,
                   icon: const Icon(Icons.link_rounded),
-                  label: Text(waiting ? 'Conectar ahora' : 'Conectar'),
+                  label: Text(waiting ? l.connectNow : l.connect),
                   style: FilledButton.styleFrom(minimumSize: const Size(200, 52)),
                 ),
                 if (waiting || busy)
                   OutlinedButton(
                     onPressed: c.disconnect,
                     style: OutlinedButton.styleFrom(minimumSize: const Size(140, 52)),
-                    child: const Text('Cancelar'),
+                    child: Text(l.cancel),
                   ),
               ]),
             ]),

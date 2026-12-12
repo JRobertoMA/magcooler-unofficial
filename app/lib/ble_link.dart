@@ -182,7 +182,7 @@ class UniversalBleTransport implements BleTransport {
   @override
   Future<void> write(List<int> bytes) async {
     final id = _id, p = _profile;
-    if (id == null || p == null) throw BleError(BleErrorCode.failed, 'sin conexión');
+    if (id == null || p == null) throw BleError(BleErrorCode.failed, 'not connected');
     try {
       await ub.UniversalBle.write(id, p.service, p.write, Uint8List.fromList(bytes), withoutResponse: true);
     } catch (e) {

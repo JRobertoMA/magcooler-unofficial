@@ -1,0 +1,322 @@
+{
+  "@@locale": "es",
+  "connPermissionMissing": "Falta el permiso de Bluetooth («Dispositivos cercanos»): abre la app y acéptalo.",
+  "connBleUnsupported": "Este dispositivo no soporta Bluetooth LE",
+  "connWaitingBluetooth": "Esperando a que se active el Bluetooth…",
+  "connNotFound": "No se encontró el MagCooler.",
+  "connNoService": "El dispositivo no expone el servicio del cooler (¿modelo distinto?)",
+  "connNoResponse": "El cooler no respondió.",
+  "connBluetoothOff": "El Bluetooth está apagado.",
+  "connFailed": "No se pudo conectar.",
+  "connUnavailable": "Cooler no disponible. {reason}",
+  "@connUnavailable": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "connRetryIn": "{reason} Reintentando en {seconds} s…",
+  "@connRetryIn": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "connSearching": "Buscando el MagCooler 6Pro…",
+  "connConnectingTo": "Conectando a {name}…",
+  "@connConnectingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "connConnected": "Conectado",
+  "connDisconnected": "Desconectado",
+  "connLost": "Conexión perdida.",
+  "chargerNoFastCharge": "Sin carga rápida: la alimentación no da energía suficiente, solo funciona Silencioso.",
+  "chargerAllModes": "Todos los modos disponibles.",
+  "chargerUpToLevel4": "Hasta el nivel 4 de Personalizado: el nivel 5 necesita más energía ({volts} V).",
+  "@chargerUpToLevel4": {
+    "placeholders": {
+      "volts": {
+        "type": "int"
+      }
+    }
+  },
+  "warnNoFastCharge": "La alimentación no da carga rápida (0 V): el cooler solo funciona en Silencioso.",
+  "warnLevel5NeedsVolts": "La alimentación solo da {volts} V: el nivel 5 necesita {required} V. Se queda en el nivel 4.",
+  "@warnLevel5NeedsVolts": {
+    "placeholders": {
+      "volts": {
+        "type": "int"
+      },
+      "required": {
+        "type": "int"
+      }
+    }
+  },
+  "warnModeRejectedPower": "El cooler no aceptó {mode}: la alimentación no da energía suficiente ({volts} V).",
+  "@warnModeRejectedPower": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "volts": {
+        "type": "int"
+      }
+    }
+  },
+  "warnModeRejected": "El cooler no aceptó el modo {mode}.",
+  "@warnModeRejected": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "warnPixelRejected": "El cooler no aceptó la animación PixelCanvas",
+  "warnCommandRejected": "El cooler rechazó el comando 0x{cmd} (estado {status})",
+  "@warnCommandRejected": {
+    "placeholders": {
+      "cmd": {
+        "type": "String"
+      },
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "workSilent": "Silencioso",
+  "workCustom": "Personalizado",
+  "workCustomLevel": "Custom {level}",
+  "@workCustomLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "workOverclockDesc": "Máxima potencia (fuente de 15 V)",
+  "workSmartDesc": "Ajuste automático por temperatura",
+  "workSilentDesc": "Ventilador optimizado para ruido",
+  "workCustomDesc": "Nivel de potencia manual",
+  "lightStandard": "Estándar",
+  "lightTemperature": "Temperatura",
+  "lightOff": "Apagado",
+  "colorPalette": "Paleta del efecto",
+  "colorSolid": "Sólido",
+  "colorDuo": "Dos tonos",
+  "colorDynamic": "Dinámico",
+  "screenParamTemperature": "Temperatura",
+  "screenParamFan": "Ventilador",
+  "screenParamPower": "Potencia",
+  "sensorBack": "Trasera",
+  "sensorBattery": "Batería",
+  "sensorFront": "Frontal",
+  "sensorScreen": "Pantalla",
+  "thermalNone": "Normal",
+  "thermalLight": "Leve",
+  "thermalModerate": "Moderado",
+  "thermalSevere": "Severo",
+  "thermalCritical": "Crítico",
+  "thermalEmergency": "Emergencia",
+  "thermalShutdown": "Apagado",
+  "thisDevice": "Este dispositivo",
+  "tooltipRefresh": "Releer estado",
+  "tooltipHideBubble": "Ocultar burbuja flotante",
+  "tooltipShowBubble": "Mostrar burbuja flotante",
+  "bleLog": "Registro BLE",
+  "about": "Acerca de",
+  "disconnect": "Desconectar",
+  "close": "Cerrar",
+  "tabCooling": "Enfriamiento",
+  "tabLighting": "Iluminación",
+  "tabScreen": "Pantalla",
+  "tabOptions": "Opciones",
+  "chipConnecting": "Conectando",
+  "chipSearching": "Buscando",
+  "chipError": "Error",
+  "rangeSession": "Sesión",
+  "metricFan": "Ventilador",
+  "metricPower": "Potencia",
+  "metricVoltage": "Voltaje",
+  "noFastChargeShort": "Sin carga rápida",
+  "hotSide": "Lado caliente",
+  "coldSide": "Lado frío",
+  "coldSidePeltier": "Lado frío (placa Peltier)",
+  "temperatures": "Temperaturas",
+  "statusTitle": "Estado",
+  "chooseSensor": "Elegir sensor",
+  "newSession": "Nueva sesión",
+  "sessionOf": "Sesión de {duration}",
+  "@sessionOf": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "thermalStatusValue": "Estado térmico: {value}",
+  "@thermalStatusValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "readableSensors": "{count, plural, =1{1 sensor legible} other{{count} sensores legibles}}",
+  "@readableSensors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readingSensors": "Leyendo sensores…",
+  "statStart": "Al empezar",
+  "statChange": "Cambio",
+  "statMin": "Mínimo",
+  "statMax": "Máximo",
+  "statStable": "Estable (±1 °C)",
+  "thermalStatus": "Estado térmico",
+  "thermalHelp": "El porcentaje indica lo cerca que está el dispositivo de su límite térmico (100% = Android empieza a limitar el rendimiento).",
+  "coolingModeTitle": "Modo de enfriamiento",
+  "powerLevel": "Nivel de potencia",
+  "powerLevelHelp": "Los niveles altos enfrían más y hacen más ruido.",
+  "lightsOff": "Las luces están apagadas.",
+  "readingLightMode": "Leyendo el modo de luz…",
+  "effect": "Efecto",
+  "palette": "Paleta",
+  "color": "Color",
+  "brightness": "Brillo",
+  "speed": "Velocidad",
+  "speedSlow": "Lenta",
+  "speedMedium": "Media",
+  "speedFast": "Rápida",
+  "tempCold": "Frío",
+  "tempWarm": "Templado",
+  "tempHot": "Caliente",
+  "tempLightHelp": "El color cambia según la temperatura del lado frío.",
+  "colors": "Colores",
+  "tempRanges": "Rangos de temperatura",
+  "tempRangesValue": "< {low}°  ·  {low}° a {high}°  ·  > {high}°",
+  "@tempRangesValue": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreDefaults": "Restaurar valores de fábrica",
+  "saveProfile": "Guardar perfil",
+  "name": "Nombre",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "profileNameReserved": "Ese nombre es del perfil de fábrica",
+  "profileSaved": "Perfil «{name}» guardado",
+  "@profileSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unsaved": "Sin guardar",
+  "profileNamed": "Perfil: {name}",
+  "@profileNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profiles": "Perfiles",
+  "deleteProfile": "Eliminar perfil",
+  "framesShort": "{count} fot.",
+  "@framesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveAsProfile": "Guardar como perfil",
+  "animationSent": "{count, plural, =1{Animación enviada (1 fotograma)} other{Animación enviada ({count} fotogramas)}}",
+  "@animationSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "animationRejected": "El cooler no aceptó la animación",
+  "pixelHelp": "Toca un LED para pintarlo con el color elegido; tócalo otra vez para apagarlo. Al abrir se muestra el primer fotograma guardado en el cooler.",
+  "frames": "Fotogramas",
+  "addEmptyFrame": "Añadir fotograma vacío al final",
+  "duplicateFrame": "Copiar este fotograma al final",
+  "deleteFrame": "Eliminar fotograma",
+  "paintAll": "Pintar todos",
+  "clearAll": "Apagar todos",
+  "frameBrightness": "Brillo del fotograma {frame}",
+  "@frameBrightness": {
+    "placeholders": {
+      "frame": {
+        "type": "int"
+      }
+    }
+  },
+  "sending": "Enviando…",
+  "applyToCooler": "Aplicar al cooler",
+  "screenOn": "Pantalla encendida",
+  "reading": "Leyendo…",
+  "screenSaver": "Salvapantallas",
+  "screenSaverHelp": "Muestra en pantalla los datos activados (temperatura, ventilador, potencia)",
+  "screenData": "Datos en pantalla",
+  "screenDataHelp": "Se muestran en el orden en que los actives",
+  "background": "Fondo",
+  "animations": "Animaciones",
+  "images": "Imágenes",
+  "customImage": "Personalizada",
+  "desktopMode": "Modo escritorio",
+  "desktopModeHelp": "Luz y ventilador sin la placa Peltier",
+  "lowTempProtection": "Protección por baja temperatura",
+  "lowTempProtectionHelp": "Limita lo que enfría el Peltier para evitar condensación",
+  "minTemperature": "Temperatura mínima",
+  "scheduledShutdown": "Apagado programado",
+  "disabled": "Desactivado",
+  "shutdownAfter": "Se apagará tras {duration}",
+  "@shutdownAfter": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "factoryRainbow": "Arcoíris (fábrica)",
+  "notConnected": "Sin conectar",
+  "connectHelp": "Conecta el cooler a una alimentación con carga rápida (USB-PD); sin ella solo funciona Silencioso. Cierra Shark Arsenal si está abierta: el cooler solo acepta una conexión.",
+  "connectNow": "Conectar ahora",
+  "connect": "Conectar",
+  "aboutDisclaimer": "App no oficial para controlar el Black Shark MagCooler 6Pro. Black Shark y MagCooler son marcas de sus dueños; se citan solo para indicar compatibilidad.",
+  "aboutLicense": "Código abierto bajo la {license}.",
+  "@aboutLicense": {
+    "placeholders": {
+      "license": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDonate": "La app es y seguirá siendo gratuita. Si te resulta útil, puedes apoyar su desarrollo con un donativo.",
+  "thirdPartyLicenses": "Licencias de terceros",
+  "sourceCode": "Código fuente",
+  "donatePaypal": "Donar con PayPal"
+}

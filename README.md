@@ -4,7 +4,7 @@
 
 An unofficial Android app, optimized for tablets, that controls the **Black Shark MagCooler 6Pro** (model BR62) over Bluetooth LE. It replaces the official *Shark Arsenal* app.
 
-![Landscape layout: monitor panel and cooling controls](docs/landscape-cooling.png)
+![Landscape layout: monitor panel and cooling controls](docs/en/landscape-cooling.png)
 
 > **Disclaimer.** This project is not affiliated with, endorsed by, or connected to Black Shark. "Black Shark", "MagCooler" and "Shark Arsenal" are trademarks of their respective owners. The BLE protocol was documented independently for interoperability. Use at your own risk.
 
@@ -27,16 +27,17 @@ An unofficial Android app, optimized for tablets, that controls the **Black Shar
   - Persistent notification with quick actions, a floating bubble and a home-screen widget.
   - Automatic reconnection. If the cooler is gone for a minute, everything shuts down to save battery.
 - **Layouts:** landscape tablet (monitor panel + control tabs), portrait tablet and phone.
+- **Languages:** English and Spanish. The app follows the system language; on Android 13+ you can also pick it per app (Settings → Apps → MagCooler → Language).
 
 ## Screenshots
 
 | Lighting | Screen |
 |---|---|
-| ![Lighting tab](docs/landscape-lighting.png) | ![Screen tab](docs/landscape-screen.png) |
+| ![Lighting tab](docs/en/landscape-lighting.png) | ![Screen tab](docs/en/landscape-screen.png) |
 
 | Portrait | Notification and floating bubble |
 |---|---|
-| ![Portrait layout](docs/portrait.png) | ![Notification and bubble](docs/notification-bubble.png) |
+| ![Portrait layout](docs/en/portrait.png) | ![Notification and bubble](docs/en/notification-bubble.png) |
 
 ## Requirements
 

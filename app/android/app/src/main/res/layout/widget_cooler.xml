@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="1"
-        android:text="Toca para abrir MagCooler"
+        android:text="@string/tap_to_open"
         android:textColor="#B8C0C4"
         android:textSize="11sp" />
 
@@ -37,7 +37,7 @@
 
         <TextView android:id="@+id/w_oc" style="@style/WidgetButton" android:text="OC" />
         <TextView android:id="@+id/w_smart" style="@style/WidgetButton" android:text="Smart" />
-        <TextView android:id="@+id/w_silent" style="@style/WidgetButton" android:text="Silencio" />
+        <TextView android:id="@+id/w_silent" style="@style/WidgetButton" android:text="@string/widget_silent" />
         <TextView android:id="@+id/w_custom" style="@style/WidgetButton" android:text="Custom" />
         <ImageView
             android:id="@+id/w_light"

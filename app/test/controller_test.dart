@@ -4,11 +4,16 @@
 
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:magcooler/ble_link.dart';
 import 'package:magcooler/cooler_controller.dart';
+import 'package:magcooler/l10n/app_localizations.dart';
 import 'package:magcooler/protocol.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+AppLocalizations es() => lookupAppLocalizations(const Locale('es'));
+AppLocalizations en() => lookupAppLocalizations(const Locale('en'));
 
 /// Cooler simulado: contesta a cada consulta con una trama válida del mismo comando.
 class FakeBle implements BleTransport {
@@ -71,7 +76,7 @@ void main() {
 
   test('conecta y lee el estado del cooler', () async {
     final ble = FakeBle();
-    final c = CoolerController(ble: ble);
+    final c = CoolerController(strings: es, ble: ble);
     await c.connect();
     expect(c.link, LinkState.connected);
     expect(c.firmware, '1.0');
@@ -86,7 +91,7 @@ void main() {
 
   test('pérdida de conexión → reintento', () async {
     final ble = FakeBle();
-    final c = CoolerController(ble: ble);
+    final c = CoolerController(strings: es, ble: ble);
     await c.connect();
     ble.dropLink();
     await Future<void>.delayed(Duration.zero);
@@ -99,7 +104,7 @@ void main() {
   });
 
   test('permiso denegado → error con aviso de permiso', () async {
-    final c = CoolerController(ble: FakeBle()..permissionError = BleError(BleErrorCode.permission));
+    final c = CoolerController(strings: es, ble: FakeBle()..permissionError = BleError(BleErrorCode.permission));
     await c.connect();
     expect(c.link, LinkState.error);
     expect(c.statusText, contains('permiso'));
@@ -107,7 +112,7 @@ void main() {
   });
 
   test('el cooler no responde → mensaje entendible y reintento', () async {
-    final c = CoolerController(ble: FakeBle()..connectError = BleError(BleErrorCode.timeout));
+    final c = CoolerController(strings: es, ble: FakeBle()..connectError = BleError(BleErrorCode.timeout));
     await c.connect();
     expect(c.link, LinkState.searching);
     expect(c.statusText, startsWith('El cooler no respondió. Reintentando en'));
@@ -116,10 +121,18 @@ void main() {
   });
 
   test('servicio ausente → error de modelo distinto, sin reintento', () async {
-    final c = CoolerController(ble: FakeBle()..connectError = BleError(BleErrorCode.noService));
+    final c = CoolerController(strings: es, ble: FakeBle()..connectError = BleError(BleErrorCode.noService));
     await c.connect();
     expect(c.link, LinkState.error);
     expect(c.waitingRetry, isFalse);
+    c.dispose();
+  });
+
+  test('en inglés: el cooler no responde', () async {
+    final c = CoolerController(strings: en, ble: FakeBle()..connectError = BleError(BleErrorCode.timeout));
+    await c.connect();
+    expect(c.statusText, startsWith("The cooler didn't respond. Retrying in"));
+    await c.disconnect();
     c.dispose();
   });
 }

@@ -52,29 +52,26 @@ class Cmd {
 }
 
 enum WorkMode {
-  overclock(0, 'OC', 'Máxima potencia (fuente de 15 V)'),
-  smart(1, 'Smart', 'Ajuste automático por temperatura'),
-  silent(2, 'Silencioso', 'Ventilador optimizado para ruido'),
-  custom(3, 'Personalizado', 'Nivel de potencia manual');
+  overclock(0),
+  smart(1),
+  silent(2),
+  custom(3);
 
-  const WorkMode(this.wire, this.label, this.description);
+  const WorkMode(this.wire);
   final int wire;
-  final String label;
-  final String description;
 
   static WorkMode? fromWire(int v) =>
       WorkMode.values.where((m) => m.wire == v).firstOrNull;
 }
 
 enum LightMode {
-  standard(0, 'Estándar'),
-  temperature(1, 'Temperatura'),
-  macro(2, 'PixelCanvas'),
-  off(3, 'Apagado');
+  standard(0),
+  temperature(1),
+  macro(2),
+  off(3);
 
-  const LightMode(this.wire, this.label);
+  const LightMode(this.wire);
   final int wire;
-  final String label;
 
   static LightMode? fromWire(int v) =>
       LightMode.values.where((m) => m.wire == v).firstOrNull;
@@ -82,14 +79,13 @@ enum LightMode {
 
 /// Byte 8 del modo estándar: cómo se colorea el efecto.
 enum ColorMode {
-  none(0, 'Paleta del efecto'),
-  solid(1, 'Sólido'),
-  duo(2, 'Dos tonos'),
-  dynamic(16, 'Dinámico');
+  none(0),
+  solid(1),
+  duo(2),
+  dynamic(16);
 
-  const ColorMode(this.wire, this.label);
+  const ColorMode(this.wire);
   final int wire;
-  final String label;
 
   int get colorCount => switch (this) { solid => 1, duo => 2, _ => 0 };
 
@@ -225,13 +221,12 @@ class TemperatureLight {
 
 /// Datos que la pantalla va rotando («Parameter Options»).
 enum ScreenParam {
-  cooler(1, 'Temperatura'),
-  rotary(2, 'Ventilador'),
-  power(3, 'Potencia');
+  cooler(1),
+  rotary(2),
+  power(3);
 
-  const ScreenParam(this.wire, this.label);
+  const ScreenParam(this.wire);
   final int wire;
-  final String label;
 
   static ScreenParam? fromWire(int v) =>
       ScreenParam.values.where((p) => p.wire == v).firstOrNull;

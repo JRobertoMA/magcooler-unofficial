@@ -69,7 +69,7 @@ class CoolerService : Service() {
         instance = this
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Estado del cooler", NotificationManager.IMPORTANCE_LOW).apply {
+            NotificationChannel(CHANNEL_ID, getString(R.string.channel_status), NotificationManager.IMPORTANCE_LOW).apply {
                 setShowBadge(false)
             },
         )
@@ -115,8 +115,8 @@ class CoolerService : Service() {
 
     fun headline(): String = when (data["link"]) {
         "connected" -> "❄ ${temp("cold")} · ${data["work"] ?: ""}"
-        "connecting" -> "Reconectando…"
-        else -> "Desconectado"
+        "connecting" -> getString(R.string.status_reconnecting)
+        else -> getString(R.string.status_disconnected)
     }
 
     fun detail(): String {
@@ -124,9 +124,9 @@ class CoolerService : Service() {
         val rpm = (data["rpm"] as? Number)?.toInt()?.let { "$it rpm" } ?: "-- rpm"
         val w = (data["power"] as? Number)?.toInt()?.let { "$it W" } ?: "-- W"
         val volt = (data["volt"] as? Number)?.toInt()
-        if (volt == 0) return "⚠ Sin carga rápida: solo Silencioso · $rpm · $w"
+        if (volt == 0) return getString(R.string.detail_no_fast_charge, rpm, w)
         val v = volt?.let { " · $it V" } ?: ""
-        return "$rpm · $w$v · caliente ${temp("hot")} · luz ${data["light"] ?: "--"}"
+        return getString(R.string.detail_line, rpm, w, v, temp("hot"), data["light"]?.toString() ?: "--")
     }
 
     private fun buildNotification(): Notification {
@@ -141,10 +141,10 @@ class CoolerService : Service() {
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setCategory(Notification.CATEGORY_STATUS)
-            .addAction(action("Siguiente modo", "work:next", 10))
-            .addAction(action("Luces", "light:toggle", 11))
+            .addAction(action(getString(R.string.action_next_mode), "work:next", 10))
+            .addAction(action(getString(R.string.action_lights), "light:toggle", 11))
             // Android muestra como mucho 3 botones: la burbuja se activa desde la app.
-            .addAction(action("Cerrar", "close", 12))
+            .addAction(action(getString(R.string.action_close), "close", 12))
             .build()
     }
 
@@ -183,7 +183,7 @@ class CoolerService : Service() {
         val warn = TextView(this).apply {
             setTextColor(Color.parseColor("#FFB74D"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-            text = "⚠ Sin carga rápida"
+            text = getString(R.string.bubble_no_fast_charge)
             visibility = View.GONE
         }
         val bg = GradientDrawable().apply {
@@ -250,13 +250,13 @@ class CoolerService : Service() {
         val connected = data["link"] == "connected"
         fun deg(key: String) = (data[key] as? Number)?.let { "${it.toInt()}°" } ?: "--"
         overlayTitle?.text = if (connected) "❄ ${temp("cold")} · ${data["work"] ?: ""}" else headline()
-        val tablet = "Trasera ${deg("back")} · CPU ${deg("cpu")} · Bat ${deg("battery")}"
+        val tablet = getString(R.string.bubble_device_line, deg("back"), deg("cpu"), deg("battery"))
         overlayLine?.text = if (connected) {
             val rpm = (data["rpm"] as? Number)?.toInt() ?: "--"
             val w = (data["power"] as? Number)?.toInt() ?: "--"
             "$tablet\n$rpm rpm · $w W"
         } else {
-            "$tablet\nToca para conectar"
+            "$tablet\n${getString(R.string.tap_to_connect)}"
         }
         overlayWarn?.visibility =
             if (connected && (data["volt"] as? Number)?.toInt() == 0) View.VISIBLE else View.GONE

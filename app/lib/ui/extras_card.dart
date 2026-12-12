@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../cooler_controller.dart';
 import '../protocol.dart';
 import 'common.dart';
@@ -25,15 +26,16 @@ class ExtrasCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final t = Theme.of(context);
+    final l = AppLocalizations.of(context);
     final steps = c.shutdownSteps;
     final valueStyle = t.textTheme.titleSmall?.copyWith(color: t.colorScheme.primary);
     return SectionCard(
-      title: 'Opciones',
+      title: l.tabOptions,
       icon: Icons.settings_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SettingRow(
-          label: 'Modo escritorio',
-          subtitle: 'Luz y ventilador sin la placa Peltier',
+          label: l.desktopMode,
+          subtitle: l.desktopModeHelp,
           control: Switch(
             value: c.desktopMode ?? false,
             onChanged: c.desktopMode == null ? null : c.setDesktopMode,
@@ -41,8 +43,8 @@ class ExtrasCard extends StatelessWidget {
         ),
         const Divider(height: 24),
         SettingRow(
-          label: 'Protección por baja temperatura',
-          subtitle: 'Limita lo que enfría el Peltier para evitar condensación',
+          label: l.lowTempProtection,
+          subtitle: l.lowTempProtectionHelp,
           control: Switch(
             value: c.lowTempProtection ?? false,
             onChanged: c.lowTempProtection == null ? null : c.setLowTempProtection,
@@ -51,7 +53,7 @@ class ExtrasCard extends StatelessWidget {
         if (c.lowTempProtection == true && c.lowTempThreshold != null) ...[
           const SizedBox(height: 8),
           Row(children: [
-            Text('Temperatura mínima', style: t.textTheme.bodyMedium),
+            Text(l.minTemperature, style: t.textTheme.bodyMedium),
             const Spacer(),
             Text('${c.lowTempThreshold} °C', style: valueStyle),
           ]),
@@ -67,12 +69,12 @@ class ExtrasCard extends StatelessWidget {
         ],
         const Divider(height: 24),
         SettingRow(
-          label: 'Apagado programado',
+          label: l.scheduledShutdown,
           subtitle: steps == null
-              ? 'Leyendo…'
+              ? l.reading
               : steps == 0
-                  ? 'Desactivado'
-                  : 'Se apagará tras ${_duration(steps)}',
+                  ? l.disabled
+                  : l.shutdownAfter(_duration(steps)),
           control: Switch(
             value: (steps ?? 0) > 0,
             onChanged: steps == null ? null : (on) => c.setShutdown(on ? 2 : 0),

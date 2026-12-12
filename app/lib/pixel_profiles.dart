@@ -7,6 +7,7 @@ import 'dart:ui' show Color;
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'l10n/l10n.dart';
 import 'protocol.dart';
 
 /// Animación PixelCanvas con nombre, guardada en la tablet (el cooler solo guarda la activa).
@@ -47,8 +48,8 @@ class PixelProfile {
   }
 
   /// «配置A» de Shark Arsenal tal como lo envía al cooler: 15 fotogramas de un solo color, brillo 40.
-  static final factory = PixelProfile(
-    'Arcoíris (fábrica)',
+  static PixelProfile get factory => PixelProfile(
+    l10n.factoryRainbow,
     [
       for (final rgb in const [
         0xFF0055, 0xAA00FF, 0x5500FF, 0x0000FF, 0x0055FF, 0x00AAFF, 0x00FFFF, 0x00FF55, //

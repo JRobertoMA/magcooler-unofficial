@@ -5,18 +5,21 @@
 import 'package:flutter/material.dart';
 
 import '../cooler_controller.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/labels.dart';
 import '../tablet_thermal.dart';
 import 'common.dart';
 import 'temp_chart.dart';
 
 enum _Range {
-  m5('5 min', Duration(minutes: 5)),
-  m30('30 min', Duration(minutes: 30)),
-  session('Sesión', null);
+  m5(Duration(minutes: 5)),
+  m30(Duration(minutes: 30)),
+  session(null);
 
-  const _Range(this.label, this.span);
-  final String label;
+  const _Range(this.span);
   final Duration? span;
+
+  String label(AppLocalizations l) => switch (this) { m5 => '5 min', m30 => '30 min', session => l.rangeSession };
 }
 
 class StatusCard extends StatefulWidget {
@@ -40,23 +43,24 @@ class _StatusCardState extends State<StatusCard> {
   Widget build(BuildContext context) {
     final c = widget.controller;
     final t = Theme.of(context);
+    final l = AppLocalizations.of(context);
     final temp = c.temperature;
     final metrics = Wrap(spacing: 12, runSpacing: 12, children: [
-      _Metric(label: 'Ventilador', value: c.rpm == null ? '--' : '${c.rpm} rpm'),
-      _Metric(label: 'Potencia', value: c.power == null ? '--' : '${c.power} W'),
+      _Metric(label: l.metricFan, value: c.rpm == null ? '--' : '${c.rpm} rpm'),
+      _Metric(label: l.metricPower, value: c.power == null ? '--' : '${c.power} W'),
       _Metric(
-        label: 'Voltaje',
-        value: switch (c.voltage) { null => '--', 0 => 'Sin carga rápida', final v => '$v V' },
+        label: l.metricVoltage,
+        value: switch (c.voltage) { null => '--', 0 => l.noFastChargeShort, final v => '$v V' },
         color: c.noFastCharge ? const Color(0xFFFFB74D) : null,
       ),
-      _Metric(label: 'Lado caliente', value: c.temperature2 == null ? '--' : '${c.temperature2} °C'),
+      _Metric(label: l.hotSide, value: c.temperature2 == null ? '--' : '${c.temperature2} °C'),
     ]);
     if (widget.fill) {
       return SectionCard(
-        title: 'Estado',
+        title: l.statusTitle,
         subtitle: c.chargerSummary,
         icon: Icons.thermostat_rounded,
-        trailing: _rangeButton(),
+        trailing: _rangeButton(context),
         expand: true,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
@@ -73,7 +77,7 @@ class _StatusCardState extends State<StatusCard> {
                   child: Text('°C', style: t.textTheme.titleLarge?.copyWith(color: t.colorScheme.outline)),
                 ),
               ]),
-              Text('Lado frío', style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline)),
+              Text(l.coldSide, style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline)),
             ]),
             const SizedBox(width: 24),
             Expanded(child: metrics),
@@ -84,7 +88,7 @@ class _StatusCardState extends State<StatusCard> {
       );
     }
     return SectionCard(
-      title: 'Estado',
+      title: l.statusTitle,
       icon: Icons.thermostat_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -101,7 +105,7 @@ class _StatusCardState extends State<StatusCard> {
           const Spacer(),
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text('Lado frío (placa Peltier)',
+            child: Text(l.coldSidePeltier,
                 style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outline)),
           ),
         ]),
@@ -121,6 +125,7 @@ class _StatusCardState extends State<StatusCard> {
 
   Widget _chart(BuildContext context) {
     final t = Theme.of(context);
+    final l = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: widget.monitor,
       builder: (context, _) {
@@ -145,16 +150,16 @@ class _StatusCardState extends State<StatusCard> {
           // En horizontal el selector de rango va en la cabecera de la tarjeta.
           if (!widget.fill) ...[
             Row(children: [
-              Text('Temperaturas', style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.outline)),
+              Text(l.temperatures, style: t.textTheme.labelLarge?.copyWith(color: t.colorScheme.outline)),
               const Spacer(),
-              _rangeButton(),
+              _rangeButton(context),
             ]),
             const SizedBox(height: 10),
           ],
           Wrap(spacing: 8, runSpacing: 8, children: [
             // El lado frío siempre se muestra: es la referencia del cooler.
-            chip('Lado frío', coldColor, true, (_) {}),
-            chip('Lado caliente', hotColor, _hot, (v) => setState(() => _hot = v)),
+            chip(l.coldSide, coldColor, true, (_) {}),
+            chip(l.hotSide, hotColor, _hot, (v) => setState(() => _hot = v)),
             for (final s in avail)
               chip(s.label, sensorColors[s]!, _sensors.contains(s),
                   (v) => setState(() => v ? _sensors.add(s) : _sensors.remove(s))),
@@ -181,8 +186,8 @@ class _StatusCardState extends State<StatusCard> {
     );
   }
 
-  Widget _rangeButton() => SegmentedButton<_Range>(
-        segments: [for (final r in _Range.values) ButtonSegment(value: r, label: Text(r.label))],
+  Widget _rangeButton(BuildContext context) => SegmentedButton<_Range>(
+        segments: [for (final r in _Range.values) ButtonSegment(value: r, label: Text(r.label(AppLocalizations.of(context))))],
         selected: {_range},
         showSelectedIcon: false,
         style: const ButtonStyle(visualDensity: VisualDensity.compact),

@@ -36,6 +36,11 @@ android {
         versionName = flutter.versionName
     }
 
+    // Solo los idiomas que traduce la app (también recorta los de las dependencias).
+    androidResources {
+        localeFilters += listOf("en", "es")
+    }
+
     signingConfigs {
         create("release") {
             if (keystoreProperties.isNotEmpty()) {

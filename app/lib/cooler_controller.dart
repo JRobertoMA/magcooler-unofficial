@@ -9,6 +9,9 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ble_link.dart';
+import 'l10n/app_localizations.dart';
+import 'l10n/l10n.dart';
+import 'l10n/labels.dart';
 import 'protocol.dart';
 
 enum LinkState { idle, searching, connecting, connected, error }
@@ -21,7 +24,12 @@ class _Request {
 }
 
 class CoolerController extends ChangeNotifier {
-  CoolerController({BleTransport? ble}) : ble = ble ?? UniversalBleTransport();
+  CoolerController({BleTransport? ble, AppLocalizations Function()? strings})
+      : ble = ble ?? UniversalBleTransport(),
+        _strings = strings ?? (() => l10n);
+
+  final AppLocalizations Function() _strings;
+  AppLocalizations get _l => _strings();
 
   static const _prefKey = 'br62_remote_id';
   static const _profile = GattProfile(service: Br62Uuids.service, notify: Br62Uuids.notify, write: Br62Uuids.write);
@@ -105,12 +113,12 @@ class CoolerController extends ChangeNotifier {
       try {
         await ble.requestPermissions();
       } on BleError {
-        return _fail('Falta el permiso de Bluetooth («Dispositivos cercanos»): abre la app y acéptalo.');
+        return _fail(_l.connPermissionMissing);
       }
       final av = await ble.availability();
-      if (av == BleAvailability.unsupported) return _fail('Este dispositivo no soporta Bluetooth LE');
+      if (av == BleAvailability.unsupported) return _fail(_l.connBleUnsupported);
       if (av != BleAvailability.on) {
-        _set(LinkState.searching, 'Esperando a que se active el Bluetooth…');
+        _set(LinkState.searching, _l.connWaitingBluetooth);
         await ble.availabilityChanges
             .where((s) => s == BleAvailability.on)
             .first
@@ -118,19 +126,19 @@ class CoolerController extends ChangeNotifier {
       }
       final target = await _findDevice();
       if (_userDisconnect) return;
-      if (target == null) return _scheduleRetry('No se encontró el MagCooler.');
+      if (target == null) return _scheduleRetry(_l.connNotFound);
       await _connectTo(target);
     } catch (e) {
       // El detalle técnico solo va al registro; al usuario, un mensaje entendible.
       _log('error de conexión: $e');
       await ble.disconnect();
       if (e is BleError && e.code == BleErrorCode.noService) {
-        return _fail('El dispositivo no expone el servicio del cooler (¿modelo distinto?)');
+        return _fail(_l.connNoService);
       }
       _scheduleRetry(switch (e) {
-        BleError(code: BleErrorCode.timeout) => 'El cooler no respondió.',
-        BleError(code: BleErrorCode.off) || TimeoutException() => 'El Bluetooth está apagado.',
-        _ => 'No se pudo conectar.',
+        BleError(code: BleErrorCode.timeout) => _l.connNoResponse,
+        BleError(code: BleErrorCode.off) || TimeoutException() => _l.connBluetoothOff,
+        _ => _l.connFailed,
       });
     } finally {
       _attempting = false;
@@ -146,11 +154,11 @@ class CoolerController extends ChangeNotifier {
     final wait = Duration(seconds: _retryDelays[_retryCount.clamp(0, _retryDelays.length - 1)]);
     if (now.add(wait).isAfter(_retryUntil!)) {
       _resetRetry();
-      _set(LinkState.idle, 'Cooler no disponible. $why');
+      _set(LinkState.idle, _l.connUnavailable(why));
       return;
     }
     _retryCount++;
-    _set(LinkState.searching, '$why Reintentando en ${wait.inSeconds} s…');
+    _set(LinkState.searching, _l.connRetryIn(why, wait.inSeconds));
     _retryTimer = Timer(wait, () {
       _retryTimer = null;
       if (!_userDisconnect) _attempt();
@@ -158,7 +166,7 @@ class CoolerController extends ChangeNotifier {
   }
 
   Future<BleDevice?> _findDevice() async {
-    _set(LinkState.searching, 'Buscando el MagCooler 6Pro…');
+    _set(LinkState.searching, _l.connSearching);
     final prefs = await SharedPreferences.getInstance();
     final savedId = prefs.getString(_prefKey);
 
@@ -176,7 +184,7 @@ class CoolerController extends ChangeNotifier {
 
   Future<void> _connectTo(BleDevice d) async {
     device = d;
-    _set(LinkState.connecting, 'Conectando a ${d.name.isEmpty ? d.id : d.name}…');
+    _set(LinkState.connecting, _l.connConnectingTo(d.name.isEmpty ? d.id : d.name));
 
     await _rxSub?.cancel();
     _rxSub = ble.data.listen(_onData);
@@ -192,7 +200,7 @@ class CoolerController extends ChangeNotifier {
     await prefs.setString(_prefKey, d.id);
 
     _resetRetry();
-    _set(LinkState.connected, 'Conectado');
+    _set(LinkState.connected, _l.connConnected);
     await refreshAll();
     _heartbeat?.cancel();
     _heartbeat = Timer.periodic(const Duration(seconds: 2), (_) {
@@ -207,7 +215,7 @@ class CoolerController extends ChangeNotifier {
     _ready = false;
     await ble.stopScan();
     await ble.disconnect();
-    _set(LinkState.idle, 'Desconectado');
+    _set(LinkState.idle, _l.connDisconnected);
   }
 
   void _onLinkLost() {
@@ -216,7 +224,7 @@ class CoolerController extends ChangeNotifier {
     _failPending();
     unawaited(ble.disconnect()); // libera el GATT antes de reintentar
     if (_userDisconnect) return;
-    _scheduleRetry('Conexión perdida.');
+    _scheduleRetry(_l.connLost);
   }
 
   Future<void> refreshAll() async {
@@ -255,9 +263,9 @@ class CoolerController extends ChangeNotifier {
   /// Qué permite el cargador conectado al cooler, según el voltaje que negoció.
   String? get chargerSummary => switch (voltage) {
         null => null,
-        0 => 'Sin carga rápida: la alimentación no da energía suficiente, solo funciona Silencioso.',
-        final v when v >= maxLevelVoltage => 'Todos los modos disponibles.',
-        _ => 'Hasta el nivel 4 de Personalizado: el nivel 5 necesita más energía ($maxLevelVoltage V).',
+        0 => _l.chargerNoFastCharge,
+        final v when v >= maxLevelVoltage => _l.chargerAllModes,
+        _ => _l.chargerUpToLevel4(maxLevelVoltage),
       };
 
   /// Devuelve el aviso para el usuario si el modo no quedó como se pidió.
@@ -266,15 +274,14 @@ class CoolerController extends ChangeNotifier {
     final v = voltage;
     if (noFastCharge && m != WorkMode.silent) {
       // El cooler lo rechazaría (o lo aceptaría unos segundos y volvería solo a Silencioso).
-      lastError = 'La alimentación no da carga rápida (0 V): el cooler solo funciona en Silencioso.';
+      lastError = _l.warnNoFastCharge;
       notifyListeners();
       return lastError;
     }
     String? warning;
     if (m == WorkMode.custom && customLevel >= 4 && v != null && v < maxLevelVoltage) {
       customLevel = 3;
-      warning = lastError = 'La alimentación solo da $v V: el nivel 5 necesita $maxLevelVoltage V. '
-          'Se queda en el nivel 4.';
+      warning = lastError = _l.warnLevel5NeedsVolts(v, maxLevelVoltage);
     }
     workMode = m;
     notifyListeners();
@@ -283,8 +290,8 @@ class CoolerController extends ChangeNotifier {
       // Con un cargador débil el cooler se pasa solo a Silencioso y rechaza los demás modos.
       // Se vuelve a leer el modo real para no mostrar uno que no está activo.
       warning = lastError = v != null && v < maxLevelVoltage
-          ? 'El cooler no aceptó ${m.label}: la alimentación no da energía suficiente ($v V).'
-          : 'El cooler no aceptó el modo ${m.label}.';
+          ? _l.warnModeRejectedPower(m.labelFor(_l), v)
+          : _l.warnModeRejected(m.labelFor(_l));
       notifyListeners();
       await _send(Br62Commands.getWorkMode(), Cmd.getWorkMode);
     }
@@ -366,7 +373,7 @@ class CoolerController extends ChangeNotifier {
     for (final f in Br62Commands.setPixelCanvas(frames)) {
       final ack = await _send(f, Cmd.setLightParams);
       if (ack == null || ack.status != 0) {
-        lastError = 'El cooler no aceptó la animación PixelCanvas';
+        lastError = _l.warnPixelRejected;
         notifyListeners();
         return false;
       }
@@ -435,7 +442,7 @@ class CoolerController extends ChangeNotifier {
   void _handle(Frame f) {
     if (Cmd.setters.contains(f.cmd)) {
       if (f.status != 0) {
-        lastError = 'El cooler rechazó el comando 0x${f.cmd.toRadixString(16)} (estado ${f.status})';
+        lastError = _l.warnCommandRejected(f.cmd.toRadixString(16), f.status);
         _log(lastError!);
         notifyListeners();
       }
