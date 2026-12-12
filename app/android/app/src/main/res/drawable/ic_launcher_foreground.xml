@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aleta cuchilla: la aleta del tiburón con las branquias como cortes (diseno/e2.svg) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.26786" android:scaleY="0.26786" android:translateX="18.643" android:translateY="21.821">
+        <path android:fillColor="#2EE6C9" android:fillType="evenOdd"
+            android:pathData="M20,228 C60,150 124,72 244,16 C196,74 176,140 212,228 Z M92,212 L136,136 L150,144 L110,212 Z M126,212 L162,150 L174,160 L144,212 Z M160,212 L182,172 L188,190 L178,212 Z" />
+    </group>
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aleta sin branquias: a 24 dp los cortes se cerrarían -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <group android:scaleX="0.08929" android:scaleY="0.08929" android:translateX="0.214" android:translateY="1.407">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M20,228 C60,150 124,72 244,16 C196,74 176,140 212,228 Z" />
+    </group>
+</vector>

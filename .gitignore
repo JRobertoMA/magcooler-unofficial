@@ -1,0 +1,20 @@
+# Firma (nunca se sube) / Signing keys (never committed)
+**/key.properties
+*.jks
+*.keystore
+
+# Compilados / Build outputs
+*.apk
+*.aab
+build/
+app/android/build/
+.dart_tool/
+
+# Python
+__pycache__/
+
+# Entorno local / Local environment
+.idea/
+.vscode/
+*.iml
+.DS_Store
