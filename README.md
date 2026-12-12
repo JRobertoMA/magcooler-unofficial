@@ -27,6 +27,7 @@ An unofficial Android app, optimized for tablets, that controls the **Black Shar
   - Persistent notification with quick actions, a floating bubble and a home-screen widget.
   - Automatic reconnection. If the cooler is gone for a minute, everything shuts down to save battery.
 - **Layouts:** landscape tablet (monitor panel + control tabs), portrait tablet and phone.
+- **Updates:** check for new versions from GitHub Releases inside the app (Options → App updates, or About → Updates). Before Android asks you to confirm the install, the app checks the download against the SHA-256 published by GitHub, the package name and the signing key. Automatic checking is off by default; the internet permission is used only for this.
 - **Languages:** English and Spanish. The app follows the system language; on Android 13+ you can also pick it per app (Settings → Apps → MagCooler → Language).
 
 ## Screenshots

@@ -1081,6 +1081,210 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Donar con PayPal'**
   String get donatePaypal;
+
+  /// No description provided for @updTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizaciones de la app'**
+  String get updTitle;
+
+  /// No description provided for @updInstalled.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión instalada: {version}'**
+  String updInstalled(String version);
+
+  /// No description provided for @updHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Las actualizaciones vienen de GitHub Releases del proyecto. Antes de instalar, MagCooler comprueba que el archivo es exactamente el publicado y que está firmado con la misma clave. Se conservan tus ajustes y perfiles. Solo se consulta GitHub cuando lo pides o, si lo activas, al abrir la app como mucho una vez al día.'**
+  String get updHelp;
+
+  /// No description provided for @updCheck.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar actualizaciones'**
+  String get updCheck;
+
+  /// No description provided for @updAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprobar al abrir la app (como mucho una vez al día)'**
+  String get updAuto;
+
+  /// No description provided for @updPre.
+  ///
+  /// In es, this message translates to:
+  /// **'Incluir versiones de prueba (beta)'**
+  String get updPre;
+
+  /// No description provided for @updChecking.
+  ///
+  /// In es, this message translates to:
+  /// **'Consultando GitHub…'**
+  String get updChecking;
+
+  /// No description provided for @updUpToDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes la última versión.'**
+  String get updUpToDate;
+
+  /// No description provided for @updAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión {version} disponible ({kind}, {size})'**
+  String updAvailable(String version, String kind, String size);
+
+  /// No description provided for @updKindTest.
+  ///
+  /// In es, this message translates to:
+  /// **'versión de prueba'**
+  String get updKindTest;
+
+  /// No description provided for @updKindStable.
+  ///
+  /// In es, this message translates to:
+  /// **'estable'**
+  String get updKindStable;
+
+  /// No description provided for @updInstall.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargar e instalar'**
+  String get updInstall;
+
+  /// No description provided for @updDownloading.
+  ///
+  /// In es, this message translates to:
+  /// **'Descargando… {percent}%'**
+  String updDownloading(int percent);
+
+  /// No description provided for @updVerifying.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificando la descarga…'**
+  String get updVerifying;
+
+  /// No description provided for @updInstalling.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirma la instalación en la ventana de Android.'**
+  String get updInstalling;
+
+  /// No description provided for @updRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get updRetry;
+
+  /// No description provided for @updBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay una versión nueva: {version}'**
+  String updBanner(String version);
+
+  /// No description provided for @updBannerView.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver'**
+  String get updBannerView;
+
+  /// No description provided for @updBannerDismiss.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get updBannerDismiss;
+
+  /// No description provided for @updDebugOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'La versión de depuración no se actualiza sola: instala la versión release.'**
+  String get updDebugOnly;
+
+  /// No description provided for @updNeedPermission.
+  ///
+  /// In es, this message translates to:
+  /// **'Permite a MagCooler instalar apps en el ajuste que se acaba de abrir. Al volver, la instalación sigue sola.'**
+  String get updNeedPermission;
+
+  /// No description provided for @updOpenPermission.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir el ajuste'**
+  String get updOpenPermission;
+
+  /// No description provided for @updErrNetwork.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo conectar con GitHub. Revisa la conexión a internet.'**
+  String get updErrNetwork;
+
+  /// No description provided for @updErrHttp.
+  ///
+  /// In es, this message translates to:
+  /// **'GitHub respondió HTTP {code}'**
+  String updErrHttp(String code);
+
+  /// No description provided for @updErrDigest.
+  ///
+  /// In es, this message translates to:
+  /// **'La descarga no coincide con el archivo publicado (SHA-256). No se instaló.'**
+  String get updErrDigest;
+
+  /// No description provided for @updErrNotApk.
+  ///
+  /// In es, this message translates to:
+  /// **'La descarga no es una APK válida. No se instaló.'**
+  String get updErrNotApk;
+
+  /// No description provided for @updErrPackage.
+  ///
+  /// In es, this message translates to:
+  /// **'La APK es de otra app ({package}). No se instaló.'**
+  String updErrPackage(String package);
+
+  /// No description provided for @updErrSignature.
+  ///
+  /// In es, this message translates to:
+  /// **'La APK no está firmada con la clave de MagCooler. No se instaló.'**
+  String get updErrSignature;
+
+  /// No description provided for @updErrVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'La APK no es más nueva que la versión instalada.'**
+  String get updErrVersion;
+
+  /// No description provided for @updErrInstall.
+  ///
+  /// In es, this message translates to:
+  /// **'La instalación falló: {detail}'**
+  String updErrInstall(String detail);
+
+  /// No description provided for @updErrOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Error: {detail}'**
+  String updErrOther(String detail);
+
+  /// No description provided for @updInstallCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Instalación cancelada.'**
+  String get updInstallCancelled;
+
+  /// No description provided for @updCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Descarga cancelada.'**
+  String get updCancelled;
+
+  /// No description provided for @updates.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizaciones'**
+  String get updates;
 }
 
 class _AppLocalizationsDelegate

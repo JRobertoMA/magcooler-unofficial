@@ -4,7 +4,8 @@
 
 /// Enlaces públicos del proyecto.
 class AppInfo {
-  static const repoUrl = 'https://github.com/JRobertoMA/magcooler-unofficial';
+  static const githubRepo = 'JRobertoMA/magcooler-unofficial';
+  static const repoUrl = 'https://github.com/$githubRepo';
   static const donateUrl = 'https://paypal.me/jrobertoma';
   static const license = 'Mozilla Public License 2.0';
 }

@@ -7,13 +7,15 @@ import 'package:flutter/services.dart';
 
 import '../app_info.dart';
 import '../l10n/app_localizations.dart';
+import '../update/update_controller.dart';
+import 'updates_card.dart';
 
 const _ch = MethodChannel('magcooler/status');
 
 Future<void> _open(String url) => _ch.invokeMethod('openUrl', url);
 
 /// «Acerca de»: versión, licencia, repositorio, donativo y licencias de terceros.
-Future<void> showAbout(BuildContext context) async {
+Future<void> showAbout(BuildContext context, UpdateController updates) async {
   final version = await _ch.invokeMethod<String>('appVersion').catchError((_) => null) ?? '';
   if (!context.mounted) return;
   final t = Theme.of(context);
@@ -35,6 +37,11 @@ Future<void> showAbout(BuildContext context) async {
       ),
       actionsOverflowButtonSpacing: 8,
       actions: [
+        TextButton.icon(
+          onPressed: () => showUpdates(ctx, updates),
+          icon: const Icon(Icons.system_update_rounded),
+          label: Text(l.updates),
+        ),
         TextButton(
           onPressed: () => showLicensePage(context: ctx, applicationName: 'MagCooler', applicationVersion: version),
           child: Text(l.thirdPartyLicenses),

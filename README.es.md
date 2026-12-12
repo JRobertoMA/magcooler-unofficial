@@ -27,6 +27,7 @@ App no oficial para Android, pensada para tablets, que controla el **Black Shark
   - Notificación con acciones rápidas, burbuja flotante y widget de inicio.
   - Reconexión automática. Si el cooler no aparece en un minuto, todo se cierra para ahorrar batería.
 - **Distribución:** tablet en horizontal (panel de monitorización + pestañas de control), tablet en vertical y teléfono.
+- **Actualizaciones:** busca versiones nuevas en GitHub Releases desde la app (Opciones → Actualizaciones de la app, o Acerca de → Actualizaciones). Antes de que Android pida confirmar la instalación, la app comprueba la descarga con el SHA-256 que publica GitHub, el nombre del paquete y la clave de firma. La comprobación automática viene desactivada; el permiso de internet solo se usa para esto.
 - **Idiomas:** español e inglés. La app sigue el idioma del sistema; en Android 13+ también puedes elegirlo solo para la app (Ajustes → Aplicaciones → MagCooler → Idioma).
 
 ## Capturas

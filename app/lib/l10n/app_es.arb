@@ -318,5 +318,101 @@
   "aboutDonate": "La app es y seguirá siendo gratuita. Si te resulta útil, puedes apoyar su desarrollo con un donativo.",
   "thirdPartyLicenses": "Licencias de terceros",
   "sourceCode": "Código fuente",
-  "donatePaypal": "Donar con PayPal"
+  "donatePaypal": "Donar con PayPal",
+  "updTitle": "Actualizaciones de la app",
+  "updInstalled": "Versión instalada: {version}",
+  "@updInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updHelp": "Las actualizaciones vienen de GitHub Releases del proyecto. Antes de instalar, MagCooler comprueba que el archivo es exactamente el publicado y que está firmado con la misma clave. Se conservan tus ajustes y perfiles. Solo se consulta GitHub cuando lo pides o, si lo activas, al abrir la app como mucho una vez al día.",
+  "updCheck": "Buscar actualizaciones",
+  "updAuto": "Comprobar al abrir la app (como mucho una vez al día)",
+  "updPre": "Incluir versiones de prueba (beta)",
+  "updChecking": "Consultando GitHub…",
+  "updUpToDate": "Tienes la última versión.",
+  "updAvailable": "Versión {version} disponible ({kind}, {size})",
+  "@updAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "kind": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updKindTest": "versión de prueba",
+  "updKindStable": "estable",
+  "updInstall": "Descargar e instalar",
+  "updDownloading": "Descargando… {percent}%",
+  "@updDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updVerifying": "Verificando la descarga…",
+  "updInstalling": "Confirma la instalación en la ventana de Android.",
+  "updRetry": "Reintentar",
+  "updBanner": "Hay una versión nueva: {version}",
+  "@updBanner": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updBannerView": "Ver",
+  "updBannerDismiss": "Descartar",
+  "updDebugOnly": "La versión de depuración no se actualiza sola: instala la versión release.",
+  "updNeedPermission": "Permite a MagCooler instalar apps en el ajuste que se acaba de abrir. Al volver, la instalación sigue sola.",
+  "updOpenPermission": "Abrir el ajuste",
+  "updErrNetwork": "No se pudo conectar con GitHub. Revisa la conexión a internet.",
+  "updErrHttp": "GitHub respondió HTTP {code}",
+  "@updErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updErrDigest": "La descarga no coincide con el archivo publicado (SHA-256). No se instaló.",
+  "updErrNotApk": "La descarga no es una APK válida. No se instaló.",
+  "updErrPackage": "La APK es de otra app ({package}). No se instaló.",
+  "@updErrPackage": {
+    "placeholders": {
+      "package": {
+        "type": "String"
+      }
+    }
+  },
+  "updErrSignature": "La APK no está firmada con la clave de MagCooler. No se instaló.",
+  "updErrVersion": "La APK no es más nueva que la versión instalada.",
+  "updErrInstall": "La instalación falló: {detail}",
+  "@updErrInstall": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "updErrOther": "Error: {detail}",
+  "@updErrOther": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "updInstallCancelled": "Instalación cancelada.",
+  "updCancelled": "Descarga cancelada.",
+  "updates": "Actualizaciones"
 }

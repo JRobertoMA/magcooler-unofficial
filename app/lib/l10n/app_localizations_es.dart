@@ -565,4 +565,130 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get donatePaypal => 'Donar con PayPal';
+
+  @override
+  String get updTitle => 'Actualizaciones de la app';
+
+  @override
+  String updInstalled(String version) {
+    return 'Versión instalada: $version';
+  }
+
+  @override
+  String get updHelp =>
+      'Las actualizaciones vienen de GitHub Releases del proyecto. Antes de instalar, MagCooler comprueba que el archivo es exactamente el publicado y que está firmado con la misma clave. Se conservan tus ajustes y perfiles. Solo se consulta GitHub cuando lo pides o, si lo activas, al abrir la app como mucho una vez al día.';
+
+  @override
+  String get updCheck => 'Buscar actualizaciones';
+
+  @override
+  String get updAuto => 'Comprobar al abrir la app (como mucho una vez al día)';
+
+  @override
+  String get updPre => 'Incluir versiones de prueba (beta)';
+
+  @override
+  String get updChecking => 'Consultando GitHub…';
+
+  @override
+  String get updUpToDate => 'Tienes la última versión.';
+
+  @override
+  String updAvailable(String version, String kind, String size) {
+    return 'Versión $version disponible ($kind, $size)';
+  }
+
+  @override
+  String get updKindTest => 'versión de prueba';
+
+  @override
+  String get updKindStable => 'estable';
+
+  @override
+  String get updInstall => 'Descargar e instalar';
+
+  @override
+  String updDownloading(int percent) {
+    return 'Descargando… $percent%';
+  }
+
+  @override
+  String get updVerifying => 'Verificando la descarga…';
+
+  @override
+  String get updInstalling =>
+      'Confirma la instalación en la ventana de Android.';
+
+  @override
+  String get updRetry => 'Reintentar';
+
+  @override
+  String updBanner(String version) {
+    return 'Hay una versión nueva: $version';
+  }
+
+  @override
+  String get updBannerView => 'Ver';
+
+  @override
+  String get updBannerDismiss => 'Descartar';
+
+  @override
+  String get updDebugOnly =>
+      'La versión de depuración no se actualiza sola: instala la versión release.';
+
+  @override
+  String get updNeedPermission =>
+      'Permite a MagCooler instalar apps en el ajuste que se acaba de abrir. Al volver, la instalación sigue sola.';
+
+  @override
+  String get updOpenPermission => 'Abrir el ajuste';
+
+  @override
+  String get updErrNetwork =>
+      'No se pudo conectar con GitHub. Revisa la conexión a internet.';
+
+  @override
+  String updErrHttp(String code) {
+    return 'GitHub respondió HTTP $code';
+  }
+
+  @override
+  String get updErrDigest =>
+      'La descarga no coincide con el archivo publicado (SHA-256). No se instaló.';
+
+  @override
+  String get updErrNotApk => 'La descarga no es una APK válida. No se instaló.';
+
+  @override
+  String updErrPackage(String package) {
+    return 'La APK es de otra app ($package). No se instaló.';
+  }
+
+  @override
+  String get updErrSignature =>
+      'La APK no está firmada con la clave de MagCooler. No se instaló.';
+
+  @override
+  String get updErrVersion =>
+      'La APK no es más nueva que la versión instalada.';
+
+  @override
+  String updErrInstall(String detail) {
+    return 'La instalación falló: $detail';
+  }
+
+  @override
+  String updErrOther(String detail) {
+    return 'Error: $detail';
+  }
+
+  @override
+  String get updInstallCancelled => 'Instalación cancelada.';
+
+  @override
+  String get updCancelled => 'Descarga cancelada.';
+
+  @override
+  String get updates => 'Actualizaciones';
 }

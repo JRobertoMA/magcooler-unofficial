@@ -6,6 +6,7 @@ import 'about_sheet.dart';
 import 'connect_panel.dart';
 
 import '../cooler_controller.dart';
+import '../update/update_controller.dart';
 import '../l10n/app_localizations.dart';
 import '../status_bridge.dart';
 import '../tablet_thermal.dart';
@@ -15,11 +16,19 @@ import 'lighting_card.dart';
 import 'package:flutter/material.dart';
 import 'screen_card.dart';
 import 'status_card.dart';
+import 'updates_card.dart';
 import 'work_mode_card.dart';
 
 class Dashboard extends StatelessWidget {
-  const Dashboard({super.key, required this.controller, required this.bridge, required this.thermal});
+  const Dashboard({
+    super.key,
+    required this.controller,
+    required this.bridge,
+    required this.thermal,
+    required this.updates,
+  });
   final CoolerController controller;
+  final UpdateController updates;
   final StatusBridge bridge;
   final TabletThermalMonitor thermal;
 
@@ -74,7 +83,7 @@ class Dashboard extends StatelessWidget {
               IconButton(
                 tooltip: l.about,
                 icon: const Icon(Icons.info_outline_rounded),
-                onPressed: () => showAbout(context),
+                onPressed: () => showAbout(context, updates),
               ),
               if (c.isConnected)
                 IconButton(
@@ -95,7 +104,8 @@ class Dashboard extends StatelessWidget {
                   content: Text(c.lastError!),
                   actions: [TextButton(onPressed: c.clearError, child: Text(l.close))],
                 ),
-              Expanded(child: c.isConnected ? _Grid(controller: c, thermal: thermal) : ConnectPanel(controller: c)),
+              UpdateBanner(updates: updates),
+              Expanded(child: c.isConnected ? _Grid(controller: c, thermal: thermal, updates: updates) : ConnectPanel(controller: c)),
             ]),
           ),
         );
@@ -105,8 +115,9 @@ class Dashboard extends StatelessWidget {
 }
 
 class _Grid extends StatelessWidget {
-  const _Grid({required this.controller, required this.thermal});
+  const _Grid({required this.controller, required this.thermal, required this.updates});
   final CoolerController controller;
+  final UpdateController updates;
   final TabletThermalMonitor thermal;
 
   @override
@@ -118,6 +129,7 @@ class _Grid extends StatelessWidget {
       final status = StatusCard(controller: c, monitor: thermal);
       final work = WorkModeCard(controller: c);
       final extras = ExtrasCard(controller: c);
+      final updatesCard = UpdatesCard(updates: updates);
       final light = LightingCard(controller: c);
       final screen = ScreenCard(controller: c);
       final tablet = DeviceCard(monitor: thermal);
@@ -143,7 +155,7 @@ class _Grid extends StatelessWidget {
                 (Icons.ac_unit_rounded, l.tabCooling, work),
                 (Icons.light_mode_rounded, l.tabLighting, light),
                 (Icons.circle_outlined, l.tabScreen, screen),
-                (Icons.settings_rounded, l.tabOptions, extras),
+                (Icons.settings_rounded, l.tabOptions, Column(children: [extras, gap, updatesCard])),
               ]),
             ),
           ]),
@@ -159,7 +171,7 @@ class _Grid extends StatelessWidget {
             tablet,
             gap,
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: Column(children: [work, gap, extras, gap, screen])),
+              Expanded(child: Column(children: [work, gap, extras, gap, screen, gap, updatesCard])),
               gap,
               Expanded(child: light),
             ]),
@@ -169,7 +181,7 @@ class _Grid extends StatelessWidget {
       // Teléfono.
       return ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-        children: [status, gap, tablet, gap, work, gap, light, gap, extras, gap, screen],
+        children: [status, gap, tablet, gap, work, gap, light, gap, extras, gap, screen, gap, updatesCard],
       );
     });
   }

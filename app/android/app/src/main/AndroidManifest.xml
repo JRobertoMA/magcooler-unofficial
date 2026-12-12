@@ -11,6 +11,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Actualizaciones de la app: consultar y descargar GitHub Releases, e instalar la APK verificada -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application
         android:label="MagCooler"
         android:localeConfig="@xml/locales_config"
@@ -43,6 +46,17 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice"
             android:stopWithTask="false" />
+        <!-- Resultado de la instalación de una actualización: no exportado, solo lo alcanza su PendingIntent -->
+        <receiver
+            android:name=".update.AppUpdater$InstallReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".update.AppUpdater$UpdatedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <receiver
             android:name=".CoolerWidget"
             android:exported="false"

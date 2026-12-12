@@ -42,6 +42,7 @@ object CoolerBridge {
         channel = MethodChannel(engine.dartExecutor.binaryMessenger, CHANNEL).also {
             it.setMethodCallHandler(::onCall)
         }
+        com.yuuto.magcooler.update.AppUpdater.attach(engine, appContext)
         engine.dartExecutor.executeDartEntrypoint(DartExecutor.DartEntrypoint.createDefault())
         FlutterEngineCache.getInstance().put(ENGINE_ID, engine)
         return engine

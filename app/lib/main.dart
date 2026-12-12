@@ -11,6 +11,7 @@ import 'cooler_controller.dart';
 import 'status_bridge.dart';
 import 'tablet_thermal.dart';
 import 'ui/dashboard.dart';
+import 'update/update_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,15 +30,18 @@ class _MagCoolerAppState extends State<MagCoolerApp> {
   final controller = CoolerController();
   late final thermal = TabletThermalMonitor(controller);
   late final bridge = StatusBridge(controller, thermal);
+  final updates = UpdateController();
 
   @override
   void initState() {
     super.initState();
     controller.connect();
+    updates.init();
   }
 
   @override
   void dispose() {
+    updates.dispose();
     thermal.dispose();
     controller.dispose();
     super.dispose();
@@ -71,7 +75,7 @@ class _MagCoolerAppState extends State<MagCoolerApp> {
         ),
         sliderTheme: const SliderThemeData(trackHeight: 6),
       ),
-      home: Dashboard(controller: controller, bridge: bridge, thermal: thermal),
+      home: Dashboard(controller: controller, bridge: bridge, thermal: thermal, updates: updates),
     );
   }
 }
