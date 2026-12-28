@@ -71,9 +71,16 @@ class CoolerController extends ChangeNotifier {
   StreamSubscription<bool>? _connSub;
   Timer? _heartbeat;
   final Queue<_Request> _queue = Queue();
+
+  /// Órdenes pedidas durante la subida de una imagen: esperan a que termine para no
+  /// colarse entre sus paquetes.
+  final Queue<_Request> _held = Queue();
+  bool _uploading = false;
   _Request? _inFlight;
   bool _pumping = false;
   bool _userDisconnect = false;
+
+  bool get uploadingImage => _uploading;
 
   bool get isConnected => link == LinkState.connected;
   bool get userDisconnected => _userDisconnect;
@@ -204,7 +211,7 @@ class CoolerController extends ChangeNotifier {
     await refreshAll();
     _heartbeat?.cancel();
     _heartbeat = Timer.periodic(const Duration(seconds: 2), (_) {
-      if (isConnected && _queue.isEmpty) _send(Br62Commands.heartbeat(), Cmd.heartbeat);
+      if (isConnected && !_uploading && _queue.isEmpty) _send(Br62Commands.heartbeat(), Cmd.heartbeat);
     });
   }
 
@@ -362,6 +369,37 @@ class CoolerController extends ChangeNotifier {
     await _send(Br62Commands.setWallpaper(id), Cmd.setWallpaper);
   }
 
+  /// Sube una imagen (ver [ScreenImage.fromRgba]) y la pone de fondo. [onProgress] va de 0 a 1.
+  /// Si falla un paquete se detiene: el cooler no llega a cambiar de fondo.
+  Future<bool> uploadScreenImage(Uint8List rgb565, {void Function(double progress)? onProgress}) async {
+    if (_uploading || !_ready) return false;
+    final packets = Br62Commands.imagePackets(rgb565);
+    _uploading = true;
+    notifyListeners();
+    Future<bool> step(List<int> bytes, int cmd) async {
+      final ack = await _send(bytes, cmd, upload: true);
+      return ack != null && ack.status == 0;
+    }
+
+    var ok = false;
+    try {
+      ok = await step(Br62Commands.setImageInfo(), Cmd.setImageInfo);
+      for (var i = 0; ok && i < packets.length; i++) {
+        ok = await step(packets[i], Cmd.imageData);
+        if (ok) onProgress?.call((i + 1) / packets.length);
+      }
+      ok = ok && await step(Br62Commands.setWallpaper(Wallpaper.custom), Cmd.setWallpaper);
+      if (ok) wallpaper = Wallpaper.custom;
+    } finally {
+      _uploading = false;
+      _queue.addAll(_held);
+      _held.clear();
+      _pump();
+      notifyListeners();
+    }
+    return ok;
+  }
+
   Future<void> setScreenParams(List<ScreenParam> order) async {
     screenParams = order;
     notifyListeners();
@@ -385,9 +423,13 @@ class CoolerController extends ChangeNotifier {
 
   // ------------------------------------------------------------ cola / I/O
 
-  Future<Frame?> _send(List<int> bytes, int expect) {
+  Future<Frame?> _send(List<int> bytes, int expect, {bool upload = false}) {
     if (!_ready) return Future.value(null);
     final r = _Request(bytes, expect);
+    if (_uploading && !upload) {
+      _held.add(r);
+      return r.completer.future;
+    }
     _queue.add(r);
     _pump();
     return r.completer.future;
@@ -400,7 +442,12 @@ class CoolerController extends ChangeNotifier {
       final r = _queue.removeFirst();
       _inFlight = r;
       try {
-        _log('→ ${hex(r.bytes)}');
+        // Los paquetes de imagen llenarían el registro: solo se anota el primero.
+        if (r.expect != Cmd.imageData) {
+          _log('→ ${hex(r.bytes)}');
+        } else if (r.bytes[4] == 0x80) {
+          _log('→ imagen: ${r.bytes[3]} paquetes');
+        }
         await ble.write(r.bytes);
         await r.completer.future.timeout(const Duration(milliseconds: 1500), onTimeout: () {
           _log('× sin respuesta a ${r.expect.toRadixString(16)}');
@@ -417,15 +464,16 @@ class CoolerController extends ChangeNotifier {
   }
 
   void _failPending() {
-    for (final r in [?_inFlight, ..._queue]) {
+    for (final r in [?_inFlight, ..._queue, ..._held]) {
       if (!r.completer.isCompleted) r.completer.complete(null);
     }
     _queue.clear();
+    _held.clear();
   }
 
   void _onData(List<int> data) {
     for (final f in parseFrames(data)) {
-      if (f.cmd != Cmd.heartbeat) _log('← $f');
+      if (f.cmd != Cmd.heartbeat && f.cmd != Cmd.imageData) _log('← $f');
       _handle(f);
       final r = _inFlight;
       if (r != null && r.expect == f.cmd && !r.completer.isCompleted) {

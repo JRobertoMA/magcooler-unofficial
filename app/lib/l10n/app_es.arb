@@ -414,5 +414,34 @@
   },
   "updInstallCancelled": "Instalación cancelada.",
   "updCancelled": "Descarga cancelada.",
-  "updates": "Actualizaciones"
+  "updates": "Actualizaciones",
+  "imgChoose": "Elegir imagen…",
+  "imgChooseHelp": "Sustituye a la imagen personalizada guardada en el cooler. De un GIF se envía un solo fotograma.",
+  "imgTitle": "Imagen para la pantalla",
+  "imgAdjustHelp": "Arrastra para mover y pellizca para ampliar. El círculo es lo que se verá en el cooler.",
+  "imgFrame": "Fotograma {current} de {total}",
+  "@imgFrame": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "imgFrameHelp": "El cooler no reproduce GIF: elige qué fotograma enviar.",
+  "imgSend": "Enviar al cooler",
+  "imgSending": "Enviando… {percent} %",
+  "@imgSending": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "imgSendingHelp": "Tarda unos 20 segundos. No te alejes del cooler.",
+  "imgSent": "Imagen enviada al cooler",
+  "imgFailed": "No se pudo enviar la imagen completa. Comprueba la conexión e inténtalo de nuevo.",
+  "imgUnreadable": "No se pudo abrir esa imagen."
 }

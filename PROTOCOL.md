@@ -182,19 +182,20 @@ Lado frío 3–6 °C, lado caliente 41–48 °C, 3060–3360 rpm, potencia 9–1
 | `C1` | `A5 04 C1` → `A5 06 C1 pantalla ss` | Leer |
 | `C2` | `A5 05 C2 id` | Fondo: `0…4` animaciones 1-5, `5…9` imágenes 1-5, `0A` imagen personalizada |
 | `C3` | `A5 04 C3` → `A5 05 C3 id` | Leer fondo |
-| `C4` | `A5 0A C4 0B 00 C8 00 0E 00` | Cabecera antes de subir la imagen personalizada (campos sin descifrar ⚠️) |
+| `C4` | `A5 0A C4 id tamaño(u24 LE) id+3 00` | Cabecera antes de subir la imagen personalizada. `id` es el número que la app oficial da a cada imagen (vistos `0B` y `15`); tamaño `00 C8 00` = 51 200 B. No se sabe para qué sirve `id+3` ⚠️ |
 | `C5` | `A5 04 C5` → `A5 0A C5 0B 00 C8 00 0E 01` | Leer info de la imagen personalizada (último byte 1 = hay imagen ⚠️) |
 | `C6` | `A4 LEN C6 índice marca datos CS` | Subida de la imagen: 206 paquetes de ≤ 249 B, `índice` de 206 a 1, `marca` `80` solo en el primero; el cooler confirma cada uno con `A5 05 C6 00`. Imagen **160×160 RGB565 little-endian** (51 200 B) |
 | `C9` | `A5 08 C9 n p1 p2 p3` | Datos que rota la pantalla, en orden: `1` Cooler, `2` Rotary, `3` Power (`n` = cuántos, huecos a `00`) |
 | `CA` | `A5 04 CA` → `A5 08 CA n p1 p2 p3` | Leer |
 
 La imagen personalizada de la app oficial es su logo recoloreado con la barra Warm→Cool; tras subirla envía `C2 0A`.
+Los GIF los convierte en un PNG de 160×160 y envía un solo fotograma (comprobado el 2026-12-28); no se conoce ningún comando para subir animaciones.
 
 ## Pendiente
 
 - Significado de `C8 00 00 00` en PixelCanvas.
 - Tope real del apagado programado (¿24 = 12 h?). La ruleta Custom de la app oficial solo ofrece minutos 0 y 30.
-- Byte 2 de `C0` (¿salvapantallas?) y los campos `0B … 0E` de `C4`.
+- Byte 2 de `C0` (¿salvapantallas?) y el campo `id+3` de `C4`.
 
 ## Observado en la interfaz de Shark Arsenal
 

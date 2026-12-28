@@ -197,5 +197,17 @@
   "updErrOther": "Error: {detail}",
   "updInstallCancelled": "Installation cancelled.",
   "updCancelled": "Download cancelled.",
-  "updates": "Updates"
+  "updates": "Updates",
+  "imgChoose": "Choose image…",
+  "imgChooseHelp": "Replaces the custom image stored in the cooler. For a GIF, a single frame is sent.",
+  "imgTitle": "Screen image",
+  "imgAdjustHelp": "Drag to move and pinch to zoom. The circle is what the cooler will show.",
+  "imgFrame": "Frame {current} of {total}",
+  "imgFrameHelp": "The cooler doesn't play GIFs: choose which frame to send.",
+  "imgSend": "Send to cooler",
+  "imgSending": "Sending… {percent}%",
+  "imgSendingHelp": "This takes about 20 seconds. Keep the device near the cooler.",
+  "imgSent": "Image sent to the cooler",
+  "imgFailed": "The whole image couldn't be sent. Check the connection and try again.",
+  "imgUnreadable": "That image couldn't be opened."
 }

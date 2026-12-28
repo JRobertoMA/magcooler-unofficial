@@ -17,7 +17,7 @@ An unofficial Android app, optimized for tablets, that controls the **Black Shar
   - Standard effects with palettes, color modes, brightness and speed.
   - Temperature-reactive lighting.
   - A **PixelCanvas** editor for the 16-LED ring (up to 15 frames), with saved profiles.
-- **Screen:** turn the cooler screen on/off, screen saver with ordered data fields, built-in animations and images.
+- **Screen:** turn the cooler screen on/off, screen saver with ordered data fields, built-in animations and images, and your own image (crop it, or pick one frame of a GIF).
 - **Options:** desktop mode, low-temperature protection (−25…0 °C) and scheduled shutdown (30 min steps, up to 12 h).
 - **Monitoring:**
   - Cold/hot side, fan RPM, power and supply voltage.

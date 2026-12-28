@@ -691,4 +691,49 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updates => 'Actualizaciones';
+
+  @override
+  String get imgChoose => 'Elegir imagen…';
+
+  @override
+  String get imgChooseHelp =>
+      'Sustituye a la imagen personalizada guardada en el cooler. De un GIF se envía un solo fotograma.';
+
+  @override
+  String get imgTitle => 'Imagen para la pantalla';
+
+  @override
+  String get imgAdjustHelp =>
+      'Arrastra para mover y pellizca para ampliar. El círculo es lo que se verá en el cooler.';
+
+  @override
+  String imgFrame(int current, int total) {
+    return 'Fotograma $current de $total';
+  }
+
+  @override
+  String get imgFrameHelp =>
+      'El cooler no reproduce GIF: elige qué fotograma enviar.';
+
+  @override
+  String get imgSend => 'Enviar al cooler';
+
+  @override
+  String imgSending(int percent) {
+    return 'Enviando… $percent %';
+  }
+
+  @override
+  String get imgSendingHelp =>
+      'Tarda unos 20 segundos. No te alejes del cooler.';
+
+  @override
+  String get imgSent => 'Imagen enviada al cooler';
+
+  @override
+  String get imgFailed =>
+      'No se pudo enviar la imagen completa. Comprueba la conexión e inténtalo de nuevo.';
+
+  @override
+  String get imgUnreadable => 'No se pudo abrir esa imagen.';
 }

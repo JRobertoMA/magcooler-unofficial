@@ -1285,6 +1285,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Actualizaciones'**
   String get updates;
+
+  /// No description provided for @imgChoose.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir imagen…'**
+  String get imgChoose;
+
+  /// No description provided for @imgChooseHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Sustituye a la imagen personalizada guardada en el cooler. De un GIF se envía un solo fotograma.'**
+  String get imgChooseHelp;
+
+  /// No description provided for @imgTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen para la pantalla'**
+  String get imgTitle;
+
+  /// No description provided for @imgAdjustHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Arrastra para mover y pellizca para ampliar. El círculo es lo que se verá en el cooler.'**
+  String get imgAdjustHelp;
+
+  /// No description provided for @imgFrame.
+  ///
+  /// In es, this message translates to:
+  /// **'Fotograma {current} de {total}'**
+  String imgFrame(int current, int total);
+
+  /// No description provided for @imgFrameHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'El cooler no reproduce GIF: elige qué fotograma enviar.'**
+  String get imgFrameHelp;
+
+  /// No description provided for @imgSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar al cooler'**
+  String get imgSend;
+
+  /// No description provided for @imgSending.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviando… {percent} %'**
+  String imgSending(int percent);
+
+  /// No description provided for @imgSendingHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarda unos 20 segundos. No te alejes del cooler.'**
+  String get imgSendingHelp;
+
+  /// No description provided for @imgSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen enviada al cooler'**
+  String get imgSent;
+
+  /// No description provided for @imgFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo enviar la imagen completa. Comprueba la conexión e inténtalo de nuevo.'**
+  String get imgFailed;
+
+  /// No description provided for @imgUnreadable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir esa imagen.'**
+  String get imgUnreadable;
 }
 
 class _AppLocalizationsDelegate

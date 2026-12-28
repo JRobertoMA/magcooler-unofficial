@@ -695,4 +695,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updates => 'Updates';
+
+  @override
+  String get imgChoose => 'Choose image…';
+
+  @override
+  String get imgChooseHelp =>
+      'Replaces the custom image stored in the cooler. For a GIF, a single frame is sent.';
+
+  @override
+  String get imgTitle => 'Screen image';
+
+  @override
+  String get imgAdjustHelp =>
+      'Drag to move and pinch to zoom. The circle is what the cooler will show.';
+
+  @override
+  String imgFrame(int current, int total) {
+    return 'Frame $current of $total';
+  }
+
+  @override
+  String get imgFrameHelp =>
+      'The cooler doesn\'t play GIFs: choose which frame to send.';
+
+  @override
+  String get imgSend => 'Send to cooler';
+
+  @override
+  String imgSending(int percent) {
+    return 'Sending… $percent%';
+  }
+
+  @override
+  String get imgSendingHelp =>
+      'This takes about 20 seconds. Keep the device near the cooler.';
+
+  @override
+  String get imgSent => 'Image sent to the cooler';
+
+  @override
+  String get imgFailed =>
+      'The whole image couldn\'t be sent. Check the connection and try again.';
+
+  @override
+  String get imgUnreadable => 'That image couldn\'t be opened.';
 }

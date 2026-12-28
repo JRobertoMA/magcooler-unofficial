@@ -17,7 +17,7 @@ App no oficial para Android, pensada para tablets, que controla el **Black Shark
   - Efectos estándar con paletas, modos de color, brillo y velocidad.
   - Luz según la temperatura.
   - Editor **PixelCanvas** para el anillo de 16 LED (hasta 15 fotogramas), con perfiles guardados.
-- **Pantalla:** encender o apagar la pantalla del cooler, salvapantallas con los datos en el orden elegido, y animaciones e imágenes de fábrica.
+- **Pantalla:** encender o apagar la pantalla del cooler, salvapantallas con los datos en el orden elegido, animaciones e imágenes de fábrica, y tu propia imagen (recórtala o elige un fotograma de un GIF).
 - **Opciones:** modo escritorio, protección por baja temperatura (−25…0 °C) y apagado programado (pasos de 30 min, hasta 12 h).
 - **Monitorización:**
   - Lado frío y caliente, rpm del ventilador, potencia y voltaje de la alimentación.

@@ -6,6 +6,7 @@
 // Ver ../PROTOCOL.md: todo lo de este archivo está confirmado con la captura HCI
 // de la app oficial del 2026-12-06, salvo donde se indica.
 
+import 'dart:typed_data';
 import 'dart:ui' show Color;
 
 class Br62Uuids {
@@ -41,13 +42,15 @@ class Cmd {
   static const getScreen = 0xC1;
   static const setWallpaper = 0xC2;
   static const getWallpaper = 0xC3;
+  static const setImageInfo = 0xC4;
+  static const imageData = 0xC6;
   static const setScreenParams = 0xC9;
   static const getScreenParams = 0xCA;
 
   /// Comandos «set»: el cooler responde `A5 05 CMD estado CS` (0 = aceptado).
   static const setters = {
     setDesktop, setShutdown, setLightMode, setLightParams, setWorkMode, setProtect, setProtectVal,
-    setScreen, setWallpaper, setScreenParams,
+    setScreen, setWallpaper, setImageInfo, imageData, setScreenParams,
   };
 }
 
@@ -239,6 +242,31 @@ class Wallpaper {
   static const custom = 10;
 }
 
+/// Imagen personalizada de la pantalla: 160×160 en RGB565 little-endian, sin comprimir.
+class ScreenImage {
+  static const side = 160;
+  static const byteCount = side * side * 2;
+
+  /// Datos de imagen que caben en cada paquete `C6`.
+  static const chunk = 249;
+
+  /// Número con el que se guarda. La app oficial usa uno por imagen; este es uno de los
+  /// que se vieron en sus capturas.
+  static const id = 0x15;
+
+  /// Convierte píxeles RGBA de 8 bits (160×160, opacos) al formato del cooler.
+  static Uint8List fromRgba(Uint8List rgba) {
+    if (rgba.length != side * side * 4) throw ArgumentError.value(rgba.length, 'rgba.length');
+    final out = Uint8List(byteCount);
+    for (var i = 0, o = 0; i < rgba.length; i += 4, o += 2) {
+      final v = ((rgba[i] >> 3) << 11) | ((rgba[i + 1] >> 2) << 5) | (rgba[i + 2] >> 3);
+      out[o] = v & 0xff;
+      out[o + 1] = v >> 8;
+    }
+    return out;
+  }
+}
+
 /// Un fotograma PixelCanvas: 16 LED, el 0 abajo y en sentido horario (el 8 arriba).
 class PixelFrame {
   PixelFrame({List<Color>? leds, this.brightness = 100})
@@ -318,6 +346,28 @@ class Br62Commands {
       withChecksum([0xA5, 0x06, Cmd.setScreen, on ? 1 : 0, saver ? 1 : 0]);
 
   static List<int> setWallpaper(int id) => _set1(Cmd.setWallpaper, id);
+
+  /// Anuncia la subida de una imagen: `A5 0A C4 id tamaño(u24 LE) id+3 00`.
+  static List<int> setImageInfo() => withChecksum([
+        0xA5, 0x0A, Cmd.setImageInfo, ScreenImage.id,
+        ScreenImage.byteCount & 0xff, (ScreenImage.byteCount >> 8) & 0xff, ScreenImage.byteCount >> 16,
+        ScreenImage.id + 3, 0x00,
+      ]);
+
+  /// Paquetes `A4 LEN C6 índice marca datos CS`: el índice baja hasta 1 y la marca `80`
+  /// señala el primero. El cooler confirma cada uno.
+  static List<List<int>> imagePackets(Uint8List rgb565) {
+    if (rgb565.length != ScreenImage.byteCount) throw ArgumentError.value(rgb565.length, 'rgb565.length');
+    final n = (rgb565.length / ScreenImage.chunk).ceil();
+    return [
+      for (var i = 0; i < n; i++)
+        () {
+          final start = i * ScreenImage.chunk;
+          final data = rgb565.sublist(start, (start + ScreenImage.chunk).clamp(0, rgb565.length));
+          return withChecksum([0xA4, data.length + 6, Cmd.imageData, n - i, i == 0 ? 0x80 : 0x00, ...data]);
+        }(),
+    ];
+  }
 
   /// `A5 08 C9 n p1 p2 p3`: cuántos datos muestra la pantalla y en qué orden.
   static List<int> setScreenParams(List<ScreenParam> order) {

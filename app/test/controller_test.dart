@@ -3,6 +3,7 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,9 @@ class FakeBle implements BleTransport {
   BleError? permissionError;
   BleError? connectError;
   final writes = <List<int>>[];
+
+  /// Índice del paquete de imagen que el cooler rechaza.
+  int? rejectPacket;
   final _data = StreamController<List<int>>.broadcast();
   final _connection = StreamController<bool>.broadcast();
 
@@ -59,7 +63,9 @@ class FakeBle implements BleTransport {
   @override
   Future<void> write(List<int> bytes) async {
     writes.add(bytes);
-    scheduleMicrotask(() => _data.add(_reply(bytes[2])));
+    final rejected = bytes[2] == Cmd.imageData && bytes[3] == rejectPacket;
+    scheduleMicrotask(() => _data.add(
+        rejected ? Br62Commands.withChecksum([0xA5, 0x05, bytes[2], 0x01]) : _reply(bytes[2])));
   }
 
   @override
@@ -125,6 +131,55 @@ void main() {
     await c.connect();
     expect(c.link, LinkState.error);
     expect(c.waitingRetry, isFalse);
+    c.dispose();
+  });
+
+  test('sube la imagen, la activa y deja para el final las demás órdenes', () async {
+    final ble = FakeBle();
+    final c = CoolerController(strings: es, ble: ble);
+    await c.connect();
+    ble.writes.clear();
+    Future<void>? other;
+    final progress = <double>[];
+    final ok = await c.uploadScreenImage(Uint8List(ScreenImage.byteCount), onProgress: (p) {
+      progress.add(p);
+      other ??= c.setDesktopMode(true);
+    });
+    await other;
+    expect(ok, isTrue);
+    expect(c.wallpaper, Wallpaper.custom);
+    expect(c.uploadingImage, isFalse);
+    expect(progress, hasLength(206));
+    expect(progress.last, 1);
+    expect([for (final w in ble.writes) w[2]],
+        [Cmd.setImageInfo, ...List.filled(206, Cmd.imageData), Cmd.setWallpaper, Cmd.setDesktop]);
+    await c.disconnect();
+    c.dispose();
+  });
+
+  test('si el cooler rechaza un paquete, la subida se detiene sin cambiar el fondo', () async {
+    final ble = FakeBle()..rejectPacket = 200;
+    final c = CoolerController(strings: es, ble: ble);
+    await c.connect();
+    ble.writes.clear();
+    expect(await c.uploadScreenImage(Uint8List(ScreenImage.byteCount)), isFalse);
+    expect(c.uploadingImage, isFalse);
+    expect(ble.writes.last[3], 200);
+    expect(ble.writes.where((w) => w[2] == Cmd.setWallpaper), isEmpty);
+    await c.disconnect();
+    c.dispose();
+  });
+
+  test('si se pierde la conexión durante la subida, termina con error', () async {
+    final ble = FakeBle();
+    final c = CoolerController(strings: es, ble: ble);
+    await c.connect();
+    final ok = await c.uploadScreenImage(Uint8List(ScreenImage.byteCount), onProgress: (p) {
+      if (p > 0.5) ble.dropLink();
+    });
+    expect(ok, isFalse);
+    expect(c.uploadingImage, isFalse);
+    await c.disconnect();
     c.dispose();
   });
 

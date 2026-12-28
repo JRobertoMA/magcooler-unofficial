@@ -9,6 +9,7 @@ import '../l10n/labels.dart';
 import '../cooler_controller.dart';
 import '../protocol.dart';
 import 'common.dart';
+import 'screen_image_page.dart';
 
 /// Pantalla redonda del cooler («Lab Features › Saver» en la app oficial).
 class ScreenCard extends StatelessWidget {
@@ -89,6 +90,14 @@ class ScreenCard extends StatelessWidget {
           for (final (i, id) in Wallpaper.images.indexed) wallpaperChip(id, '${i + 1}'),
           wallpaperChip(Wallpaper.custom, l.customImage),
         ]),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: on == true && !c.uploadingImage ? () => pickScreenImage(context, c) : null,
+          icon: const Icon(Icons.add_photo_alternate_outlined),
+          label: Text(l.imgChoose),
+        ),
+        const SizedBox(height: 4),
+        Text(l.imgChooseHelp, style: muted),
       ]),
     );
   }
