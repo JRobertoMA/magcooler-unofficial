@@ -15,6 +15,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Color
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.IBinder
@@ -26,6 +27,7 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import kotlin.math.abs
+import kotlin.math.max
 
 /** Servicio en primer plano: mantiene vivo el proceso (y la conexión BLE) y muestra el estado. */
 class CoolerService : Service() {
@@ -202,12 +204,19 @@ class CoolerService : Service() {
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            // Sin FLAG_LAYOUT_NO_LIMITS: al girar, Android mete en pantalla una posición que ya no cabe.
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
             x = prefs.getInt("overlay_x", dp(24f).toInt())
             y = prefs.getInt("overlay_y", dp(120f).toInt())
+        }
+        // La posición guardada puede ser de la otra orientación: se arrastra desde donde se ve.
+        fun moveTo(x: Int, y: Int) {
+            val area = Rect().also { box.getWindowVisibleDisplayFrame(it) }
+            lp.x = x.coerceIn(0, max(0, area.width() - box.width))
+            lp.y = y.coerceIn(0, max(0, area.height() - box.height))
         }
         var downX = 0f
         var downY = 0f
@@ -216,12 +225,12 @@ class CoolerService : Service() {
         box.setOnTouchListener { _, e ->
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
+                    moveTo(lp.x, lp.y)
                     downX = e.rawX; downY = e.rawY; startX = lp.x; startY = lp.y
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    lp.x = startX + (e.rawX - downX).toInt()
-                    lp.y = startY + (e.rawY - downY).toInt()
+                    moveTo(startX + (e.rawX - downX).toInt(), startY + (e.rawY - downY).toInt())
                     wm.updateViewLayout(box, lp)
                     true
                 }
