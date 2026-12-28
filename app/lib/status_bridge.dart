@@ -31,6 +31,10 @@ class StatusBridge with WidgetsBindingObserver {
   final overlay = ValueNotifier<bool>(false);
 
   bool _running = false;
+
+  /// Android no dejó iniciar el servicio (p. ej. se conectó con la tablet bloqueada):
+  /// se reintenta cuando la app vuelva a estar en pantalla.
+  bool _startBlocked = false;
   bool _askedNotifications = false;
   Map<String, Object?>? _last;
   LightMode _lastLit = LightMode.standard;
@@ -61,6 +65,10 @@ class StatusBridge with WidgetsBindingObserver {
     switch (state) {
       case AppLifecycleState.resumed:
         _visible = true;
+        if (_startBlocked) {
+          _startBlocked = false;
+          _push();
+        }
         // Si se dejó de buscar el cooler (no por decisión del usuario), abrir la app lo reintenta.
         if (c.link == LinkState.idle && !c.userDisconnected) c.connect();
       case AppLifecycleState.hidden || AppLifecycleState.paused || AppLifecycleState.detached:
@@ -79,13 +87,13 @@ class StatusBridge with WidgetsBindingObserver {
     final lm = c.lightMode;
     if (lm != null && lm != LightMode.off) _lastLit = lm;
 
-    if (c.isConnected && !_running) {
+    if (c.isConnected && !_running && !_startBlocked) {
       _running = true;
       if (!_askedNotifications) {
         _askedNotifications = true;
         _ch.invokeMethod('requestNotifications');
       }
-      _ch.invokeMethod('start');
+      _startService();
       _updateThermal();
     } else if (_running && (c.link == LinkState.idle || c.link == LinkState.error)) {
       // Desconectado por el usuario o se agotó el minuto de reintentos: se deja de trabajar
@@ -126,6 +134,18 @@ class StatusBridge with WidgetsBindingObserver {
     if (mapEquals(data, _last)) return;
     _last = data;
     _ch.invokeMethod('update', data);
+  }
+
+  Future<void> _startService() async {
+    try {
+      await _ch.invokeMethod('start');
+    } on PlatformException catch (e) {
+      debugPrint('BR62 servicio no iniciado: ${e.message}');
+      _running = false;
+      _startBlocked = true;
+      _last = null;
+      _updateThermal();
+    }
   }
 
   Future<Object?> _onCall(MethodCall call) async {
